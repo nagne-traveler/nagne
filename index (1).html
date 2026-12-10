@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>지나가는 나그네 캐릭터 플랫폼</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 귀엽고 키치한 스티커북, 누르고 싶은 말랑한 버튼
+   IDEA: 다꾸 스티커 시트. 버튼과 카드가 두꺼운 테두리 스티커처럼 붙어 있음
+   PICTURE: 큼직한 플랫폼 스티커 버튼 다섯 개가 첫 화면을 채움
+   COLOUR and TYPE: 라일락 바탕, 핫핑크, 레몬, 민트, 진보라 잉크 / Jua + Gowun Dodum
+   LAYOUT: 제목, 스티커 버튼, 태그 칩, 결과 카드, 접이식 전체 목록 */
+:root{color-scheme:light dark;--bg:light-dark(#f4eaff,#1d1026);--ink:light-dark(#2a1633,#fbeaff);--paper:light-dark(#fff,#2b1838);--dot:light-dark(#e2cff7,#2f1c3d);--soft:light-dark(#6f5480,#c9b2d8);--pink:#ff4fa3;--lemon:#ffe14d;--mint:#5ee6c1;--sky:#7cc6ff;--line:#2a1633}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg) radial-gradient(var(--dot) 2px,transparent 2.5px) 0 0/22px 22px;color:var(--ink);font:16px/1.55 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.btn{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding:clamp(32px,6vw,64px) 0 8px;text-align:center}
+.top h1{margin:0;font-size:clamp(32px,6.4vw,52px);line-height:1.1;text-wrap:balance}
+.top h1 span{display:inline-block;background:var(--lemon);color:#2a1633;padding:2px 14px;border:3px solid var(--line);border-radius:16px;box-shadow:4px 4px 0 var(--line);transform:rotate(-2deg);margin-top:8px}
+.spark{display:inline-block;width:28px;height:28px;vertical-align:middle;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.plats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:12px;margin:24px 6px 8px 0}
+.plat{display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;padding:10px 14px;white-space:nowrap;border:3px solid var(--line);border-radius:26px;background:var(--c);color:#2a1633;text-decoration:none;font:clamp(19px,4.6vw,26px) Jua,sans-serif;box-shadow:5px 6px 0 var(--line);transition:transform .15s,box-shadow .15s}
+.plat:nth-child(odd){transform:rotate(-1deg)}.plat:nth-child(even){transform:rotate(1deg)}
+.plat:hover{transform:translate(-2px,-4px) rotate(0) scale(1.04);box-shadow:8px 10px 0 var(--line)}
+.plat:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--line)}
+.plat i{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff;border:3px solid var(--line);font-style:normal;font-size:16px}
+.plat.x{background:#2a1633;color:#fff}.plat.x i{background:var(--lemon);color:#2a1633}
+</style>
+<header class="wrap top">
+<h1>
+<svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="#ff4fa3" stroke="#2a1633" stroke-width="1.5"/></svg>
+지나가는 나그네<br><span>캐릭터 플랫폼</span>
+</h1>
+<nav class="plats" aria-label="플랫폼">
+<a class="plat" style="--c:var(--pink)" href="https://lumo.gg/u/nagne"><i>루</i>루모</a>
+<a class="plat" style="--c:var(--sky)" href="https://www.univers.chat/creator/a6eaf2a3-548c-4eef-8a5c-41754b13b2d8"><i>유</i>유니챗</a>
+<a class="plat" style="--c:var(--mint)" href="https://caveduck.io/ko/share/user/A_passing_traveler"><i>케</i>케이브덕</a>
+<a class="plat" style="--c:var(--lemon)" href="https://crack.wrtn.ai/profile/8WYj1Qsz0Wc-GGKOSFVVRDJU?type=character"><i>크</i>크랙</a>
+<a class="plat x" href="https://x.com/pass_trave1er"><i>X</i>X</a>
+</nav>
+</header>
+
+<style>
+.box{margin-top:24px;background:var(--paper);border:3px solid var(--line);border-radius:24px;box-shadow:5px 5px 0 var(--line);padding:2px 16px}
+.box>summary{cursor:pointer;list-style:none;font:24px Jua,sans-serif;padding:14px 0;display:flex;align-items:center;gap:10px;min-height:44px}
+.box>summary::-webkit-details-marker{display:none}
+.box>summary b{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--mint);border:2.5px solid var(--line);font-weight:400;transition:transform .2s}
+.box>summary small{font:15px "Gowun Dodum",sans-serif;color:var(--soft)}
+.box[open]>summary b{transform:rotate(45deg)}
+.box[open]{padding-bottom:18px}
+.q{width:100%;font:16px "Gowun Dodum",sans-serif;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
+.grp{border-top:2px dashed var(--dot);padding:6px 0 10px}
+.grp:first-child{border-top:0}
+.gh{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:40px;border:0;background:none;color:var(--ink);font-size:19px;padding:0}
+.gh svg{width:18px;height:18px;transition:transform .2s}
+.grp.shut .gh svg{transform:rotate(-90deg)}
+.grp.shut .tags{display:none}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{min-height:34px;padding:0 12px;border:2px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font-size:15px;box-shadow:2px 2px 0 var(--line);transition:transform .12s}
+.tag:hover{transform:translateY(-1px)}
+.tag[aria-pressed=true]{background:var(--pink);color:#fff;transform:rotate(-3deg)}
+.tag small{font:12px "Gowun Dodum",sans-serif;opacity:.7;margin-left:3px}
+.tag.zero{opacity:.5}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;min-height:36px;color:var(--soft);font-size:15px}
+.clear{border:0;background:none;color:var(--pink);text-decoration:underline;font:15px "Gowun Dodum",sans-serif;min-height:36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px;margin-top:12px}
+.card{background:var(--paper);border:3px solid var(--line);border-radius:20px;box-shadow:4px 4px 0 var(--line);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s}
+.card:hover{transform:rotate(-1deg) translateY(-3px)}
+.card .pic{aspect-ratio:1;background:var(--lemon);display:grid;place-items:center;border-bottom:3px solid var(--line);font:48px Jua,sans-serif;color:#2a1633}
+.card .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.card .in{padding:12px 14px 14px;display:flex;flex-direction:column;gap:7px;flex:1}
+.card h3{margin:0;font-size:21px;line-height:1.2}
+.card p{margin:0;font-size:15px;color:var(--soft);white-space:pre-line}
+.mini{display:flex;flex-wrap:wrap;gap:5px}
+.mini span{font-size:12px;padding:1px 8px;border-radius:999px;background:var(--bg);border:1.5px solid var(--line)}
+.go{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.go a{font:14px Jua,sans-serif;text-decoration:none;color:#2a1633;background:var(--c);border:2px solid var(--line);border-radius:12px;padding:6px 10px;box-shadow:2px 2px 0 var(--line)}
+.go a:active{transform:translate(2px,2px);box-shadow:none}
+.own{display:flex;gap:6px}
+.own button{flex:1;min-height:38px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:15px}
+.empty{grid-column:1/-1;text-align:center;padding:24px 12px;border:2.5px dashed var(--soft);border-radius:18px;color:var(--soft)}
+</style>
+<main class="wrap">
+<details class="box" id="tagbox">
+<summary><b>+</b>태그로 찾기 <small id="selinfo"></small></summary>
+<input class="q" id="q" type="search" placeholder="태그 검색" autocomplete="off">
+<div id="groups" style="margin-top:8px"></div>
+<div class="bar"><span id="hint">여러 개 고르면 전부 해당하는 캐릭터만 나와요</span><button class="clear" id="clear" hidden>선택 해제</button></div>
+<div class="grid" id="results"></div>
+</details>
+
+<details class="box" id="allbox">
+<summary><b>+</b>전체 캐릭터 <small id="count"></small></summary>
+<div class="grid" id="all"></div>
+</details>
+
+<style>
+.admin{margin-top:32px}
+.open{width:100%;min-height:56px;border:3px solid var(--line);border-radius:22px;background:var(--lemon);color:#2a1633;font-size:22px;box-shadow:5px 5px 0 var(--line)}
+form,.setup{margin-top:16px;background:var(--paper);border:3px solid var(--line);border-radius:24px;box-shadow:5px 5px 0 var(--line);padding:20px;display:grid;gap:16px}
+form label,.lab{font:18px Jua,sans-serif;display:block;margin-bottom:6px}
+form input[type=text],form select,textarea,.setup input{width:100%;font:16px "Gowun Dodum",sans-serif;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+.drop{display:flex;align-items:center;gap:14px}
+.drop .pv{flex:none;width:96px;height:96px;border:2.5px dashed var(--line);border-radius:16px;display:grid;place-items:center;background:var(--bg);overflow:hidden;color:var(--soft);font-size:13px}
+.drop .pv img{width:100%;height:100%;object-fit:cover}
+.chk{display:flex;flex-wrap:wrap;gap:6px}
+.chk input{position:absolute;opacity:0;pointer-events:none}
+.chk label{margin:0;font:15px Jua,sans-serif;min-height:34px;display:flex;align-items:center;padding:0 12px;border:2px solid var(--line);border-radius:999px;background:var(--bg);cursor:pointer}
+.chk input:checked+label{background:var(--pink);color:#fff}
+.chk input:focus-visible+label{outline:3px solid var(--pink);outline-offset:2px}
+.fg{font-size:14px;color:var(--soft);margin:10px 0 4px}
+.addtag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;margin-top:12px}
+.addtag #ngname{grid-column:1/-1}
+.addtag button,.row button,.setup button{min-height:44px;padding:0 16px;border:2.5px solid var(--line);border-radius:14px;background:var(--mint);color:#2a1633;font-size:17px;box-shadow:3px 3px 0 var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row .save,.setup button{background:var(--pink);color:#fff;font-size:19px;min-width:130px}
+.row .cancel{background:var(--paper);color:var(--ink)}
+.msg{color:var(--soft);font-size:15px}
+.mg{margin-top:12px;border:2px dashed var(--soft);border-radius:14px;padding:4px 12px}
+.mg summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font:16px Jua,sans-serif}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--dot)}
+.mrow span{font:15px Jua,sans-serif;overflow-wrap:anywhere}
+.mrow select{padding:8px 10px!important}
+.mrow button{border:0;background:none;color:var(--pink);text-decoration:underline;font:14px "Gowun Dodum";min-height:36px}
+.setup h2{margin:0;font-size:22px}.setup p{margin:0;color:var(--soft);font-size:15px}
+.logout{border:0;background:none;color:var(--soft);text-decoration:underline;font:14px "Gowun Dodum";min-height:40px;margin-top:8px}
+footer{text-align:center;color:var(--soft);padding:48px 16px 40px;font-size:14px}
+</style>
+<section class="admin" id="setupBox" hidden>
+<div class="setup">
+<h2>관리자 연결</h2>
+<p>이 정보는 지금 쓰는 브라우저에만 저장돼요. 다른 사람에게는 이 칸이 보이지 않아요.</p>
+<input type="text" id="sOwner" placeholder="GitHub 아이디" autocomplete="off" aria-label="GitHub 아이디">
+<input type="text" id="sRepo" placeholder="저장소 이름" autocomplete="off" aria-label="저장소 이름">
+<input type="password" id="sToken" placeholder="토큰 (github_pat_...)" autocomplete="off" aria-label="토큰">
+<button id="sSave">연결하기</button>
+<p id="sMsg"></p>
+</div>
+</section>
+<section class="admin" id="admin" hidden>
+<button class="open" id="openForm">+ 캐릭터 올리기</button>
+<form id="form" hidden>
+<div class="drop">
+<div class="pv" id="pv">이미지</div>
+<div><label for="file">이미지</label><input type="file" id="file" accept="image/*"></div>
+</div>
+<div><label for="fname">캐릭터 이름</label><input type="text" id="fname" maxlength="40" required></div>
+<div><label for="fdesc">간단한 설명</label><textarea id="fdesc" maxlength="300"></textarea></div>
+<div><span class="lab">지금 플레이할 수 있는 곳</span><div class="chk" id="fplat"></div></div>
+<div><span class="lab">태그</span><div id="ftags"></div>
+<div class="addtag">
+<select id="ngroup" aria-label="태그 그룹"></select>
+<input type="text" id="newtag" maxlength="12" placeholder="새 태그" aria-label="새 태그">
+<button type="button" id="addTag">추가</button>
+<input type="text" id="ngname" maxlength="10" placeholder="새 그룹 이름" aria-label="새 그룹 이름" hidden>
+</div>
+<details class="mg"><summary>태그 관리 (그룹 옮기기·지우기)</summary><div id="mgr"></div></details></div>
+<div class="row"><button class="save" type="submit" id="save">올리기</button><button class="cancel" type="button" id="cancel">닫기</button><button class="cancel" type="button" id="fdel" hidden>이 캐릭터 삭제</button><span class="msg" id="msg"></span></div>
+</form>
+<p class="msg">올린 내용은 1~2분 뒤 다른 사람 화면에 반영돼요.</p>
+<button class="logout" id="logout">이 기기에서 관리자 연결 끊기</button>
+</section>
+</main>
+<footer>지나가는 나그네 · 캐릭터 플랫폼</footer>
+
+<script>
+{
+const PLATS=[
+ {k:'lumo',n:'루모',c:'#ff4fa3',u:'https://lumo.gg/u/nagne'},
+ {k:'univers',n:'유니챗',c:'#7cc6ff',u:'https://www.univers.chat/creator/a6eaf2a3-548c-4eef-8a5c-41754b13b2d8'},
+ {k:'caveduck',n:'케이브덕',c:'#5ee6c1',u:'https://caveduck.io/ko/share/user/A_passing_traveler'},
+ {k:'crack',n:'크랙',c:'#ffe14d',u:'https://crack.wrtn.ai/profile/8WYj1Qsz0Wc-GGKOSFVVRDJU?type=character'}];
+const DEFAULT_GROUPS=[{"name": "종족", "tags": ["수인", "다인", "인외", "드래곤", "엘프", "요정", "악마", "천사"]}, {"name": "관계", "tags": ["부부", "연인", "소꿉친구", "혐관", "연상", "연하"]}, {"name": "성향", "tags": ["순애", "까칠", "다정", "집착", "츤데레", "쿨데레", "얀데레"]}, {"name": "장르", "tags": ["로맨스", "판타지", "현대판타지", "괴담"]}, {"name": "설정", "tags": ["학원", "메이드", "게임"]}];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=d=>{ // 예전 형식(tags 배열)도 읽기
+  if(d&&Array.isArray(d.groups))return d.groups.filter(g=>g&&g.name).map(g=>({name:String(g.name),tags:(g.tags||[]).map(String)}));
+  if(d&&Array.isArray(d.tags))return [{name:'태그',tags:d.tags.map(String)}];
+  return null;};
+const allTags=()=>data.groups.flatMap(g=>g.tags);
+let data={groups:JSON.parse(JSON.stringify(DEFAULT_GROUPS)),chars:[]},sel=new Set(),shut=new Set(),loaded=false,editId=null,newImg=null;
+function set(p){if(p){if(p.chars)data.chars=p.chars;if(p.groups)data.groups=p.groups;}loaded=true;
+  const all=allTags();sel.forEach(t=>{if(!all.includes(t))sel.delete(t)});render();}
+
+
+let cfg=null;const localImg={};
+try{cfg=JSON.parse(localStorage.getItem('nagne-admin')||'null');}catch(e){}
+const enc=s=>{const b=new TextEncoder().encode(s);let r='';for(let i=0;i<b.length;i+=8192)r+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(r);};
+const dec=b64=>new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+const blob64=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(blob);});
+async function gh(path,opt={}){
+  const res=await fetch(`https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${path}`,{...opt,headers:{Authorization:'Bearer '+cfg.token,Accept:'application/vnd.github+json',...(opt.headers||{})}});
+  if(res.status===401||res.status===403)throw new Error('perm');
+  if(!res.ok)throw new Error(String(res.status));return res.json();
+}
+async function readData(){const f=await gh('data.json?ref=main&t='+Date.now());return {json:JSON.parse(dec(f.content)),sha:f.sha};}
+const shape=j=>({groups:norm(j)||[],chars:Array.isArray(j&&j.chars)?j.chars:[]});
+async function writeData(change,msg){
+  for(let i=0;i<3;i++){
+    const {json,sha}=await readData();const next=change(shape(json));
+    try{await gh('data.json',{method:'PUT',body:JSON.stringify({message:msg,content:enc(JSON.stringify(next,null,2)+'\n'),sha,branch:'main'})});set(next);return;}
+    catch(e){if(e.message!=='409')throw e;}
+  }
+  throw new Error('conflict');
+}
+function showAdmin(){$('admin').hidden=!B.owner();$('setupBox').hidden=B.owner()||location.hash!=='#admin';}
+window.addEventListener('hashchange',showAdmin);
+$('sSave').addEventListener('click',async()=>{
+  const c={owner:$('sOwner').value.trim(),repo:$('sRepo').value.trim(),token:$('sToken').value.trim()};
+  if(!c.owner||!c.repo||!c.token){$('sMsg').textContent='세 칸을 모두 채워 주세요';return;}
+  cfg=c;$('sMsg').textContent='확인 중...';
+  try{const {json}=await readData();try{localStorage.setItem('nagne-admin',JSON.stringify(c));}catch(e){}$('sToken').value='';showAdmin();set(shape(json));}
+  catch(e){cfg=null;$('sMsg').textContent='연결 실패. 아이디, 저장소 이름, 토큰 권한을 확인해 주세요';}
+});
+$('logout').addEventListener('click',()=>{try{localStorage.removeItem('nagne-admin');}catch(e){}cfg=null;closeForm();showAdmin();render();});
+const B={
+  owner:()=>!!(cfg&&cfg.token),
+  src:c=>localImg[c.img]||(/^images\/[\w-]+\.(webp|jpg|jpeg|png|gif)$/.test(c.img||'')?c.img:''),
+  async init(){
+    showAdmin();
+    try{
+      if(B.owner()){try{set(shape((await readData()).json));return;}catch(e){}}
+      const r=await fetch('data.json?t='+Date.now());const j=shape(await r.json());set({chars:j.chars,groups:j.groups.length?j.groups:null});
+    }catch(e){set(null);}
+  },
+  updateGroups:fn=>writeData(j=>({...j,groups:fn(j.groups)}),'태그 정리'),
+  async saveChar(item,blob){
+    if(blob){const path=`images/${item.id}-${Date.now().toString(36)}.webp`;
+      await gh(path,{method:'PUT',body:JSON.stringify({message:'이미지: '+item.name,content:await blob64(blob),branch:'main'})});
+      localImg[path]=URL.createObjectURL(blob);item.img=path;}
+    await writeData(j=>({...j,chars:[...j.chars.filter(c=>c.id!==item.id),item]}),'캐릭터: '+item.name);
+  },
+  delChar:id=>writeData(j=>({...j,chars:j.chars.filter(c=>c.id!==id)}),'캐릭터 삭제')
+};
+
+
+function card(c){
+  const src=B.src(c);
+  const img=src?`<img src="${esc(src)}" alt="" loading="lazy">`:esc((c.name||'?').slice(0,1));
+  const go=PLATS.filter(p=>(c.platforms||[]).includes(p.k)).map(p=>`<a href="${p.u}" style="--c:${p.c}">${p.n}에서 플레이</a>`).join('');
+  return `<article class="card"><div class="pic">${img}</div><div class="in">
+   <h3>${esc(c.name)}</h3>${c.desc?`<p>${esc(c.desc)}</p>`:''}
+   <div class="mini">${(c.tags||[]).map(t=>`<span>#${esc(t)}</span>`).join('')}</div>
+   <div class="go">${go}</div>
+   ${B.owner()?`<div class="own"><button data-edit="${esc(c.id)}">수정</button><button data-del="${esc(c.id)}">삭제</button></div>`:''}
+  </div></article>`;
+}
+const arrow='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function renderTags(){
+  const chars=data.chars,q=$('q').value.trim();
+  const n=t=>chars.filter(c=>(c.tags||[]).includes(t)).length;
+  const html=data.groups.map((g,gi)=>{
+    const ts=g.tags.filter(t=>!q||t.includes(q));if(!ts.length)return '';
+    const closed=shut.has(g.name)&&!q;
+    return `<div class="grp${closed?' shut':''}"><button class="gh" data-g="${esc(g.name)}" aria-expanded="${!closed}">${esc(g.name)}${arrow}</button>
+      <div class="tags">${ts.map(t=>{const k=n(t);return `<button class="tag${k?'':' zero'}" aria-pressed="${sel.has(t)}" data-t="${esc(t)}">#${esc(t)}<small>${k}</small></button>`}).join('')}</div></div>`;}).join('');
+  $('groups').innerHTML=html||`<p class="msg">"${esc(q)}" 태그가 없어요</p>`;
+}
+function render(){
+  data.chars.sort((a,b)=>(b.ts||0)-(a.ts||0));
+  const chars=data.chars;
+  renderTags();
+  $('clear').hidden=!sel.size;
+  $('selinfo').textContent=sel.size?[...sel].map(t=>'#'+t).join(' '):'';
+  if(!sel.size){$('results').innerHTML='';$('hint').textContent='여러 개 고르면 전부 해당하는 캐릭터만 나와요';}
+  else{const r=chars.filter(c=>[...sel].every(t=>(c.tags||[]).includes(t)));
+    $('hint').textContent=`${r.length}명 찾았어요`;
+    $('results').innerHTML=r.length?r.map(card).join(''):`<div class="empty">이 조합의 캐릭터는 아직 없어요</div>`;}
+  $('all').innerHTML=chars.length?chars.map(card).join(''):`<div class="empty">${loaded?'아직 올라온 캐릭터가 없어요':'캐릭터를 불러오는 중이에요'}</div>`;
+  $('count').textContent=chars.length?`${chars.length}명`:'';
+  if(B.owner()&&!$('form').hidden)renderForm(false);
+}
+function renderForm(fresh){
+  const cur=editId?data.chars.find(c=>c.id===editId):null;
+  const ps=fresh?(cur?cur.platforms||[]:[]):[...document.querySelectorAll('#fplat input:checked')].map(i=>i.value);
+  const ts=fresh?(cur?cur.tags||[]:[]):[...document.querySelectorAll('#ftags input:checked')].map(i=>i.value);
+  $('fplat').innerHTML=PLATS.map(p=>`<input type="checkbox" id="p-${p.k}" value="${p.k}"${ps.includes(p.k)?' checked':''}><label for="p-${p.k}">${p.n}</label>`).join('');
+  let i=0;
+  $('ftags').innerHTML=data.groups.map(g=>`<p class="fg">${esc(g.name)}</p><div class="chk">${g.tags.map(t=>{i++;return `<input type="checkbox" id="t-${i}" value="${esc(t)}"${ts.includes(t)?' checked':''}><label for="t-${i}">#${esc(t)}</label>`}).join('')}</div>`).join('');
+  const gsel=$('ngroup').value;
+  $('ngroup').innerHTML=data.groups.map(g=>`<option value="${esc(g.name)}">${esc(g.name)}</option>`).join('')+'<option value="__new">+ 새 그룹 만들기</option>';
+  if(gsel&&[...$('ngroup').options].some(o=>o.value===gsel))$('ngroup').value=gsel;
+  $('ngname').hidden=$('ngroup').value!=='__new';
+  const opts=cur=>data.groups.map(g=>`<option value="${esc(g.name)}"${g.name===cur?' selected':''}>${esc(g.name)}</option>`).join('');
+  $('mgr').innerHTML=data.groups.map(g=>g.tags.map(t=>`<div class="mrow"><span>#${esc(t)}</span><select data-move="${esc(t)}" aria-label="${esc(t)} 그룹">${opts(g.name)}</select><button type="button" data-rmtag="${esc(t)}">지우기</button></div>`).join('')).join('')||'<p class="msg">태그가 없어요</p>';
+}
+$('groups').addEventListener('click',e=>{
+  const t=e.target.closest('[data-t]'),g=e.target.closest('[data-g]');
+  if(t){const v=t.dataset.t;sel.has(v)?sel.delete(v):sel.add(v);render();}
+  if(g){const v=g.dataset.g;shut.has(v)?shut.delete(v):shut.add(v);renderTags();}
+});
+$('q').addEventListener('input',renderTags);
+$('clear').addEventListener('click',()=>{sel.clear();render();});
+
+function openForm(c){
+  editId=c?c.id:null;newImg=null;$('form').hidden=false;$('openForm').hidden=true;
+  $('fname').value=c?c.name:'';$('fdesc').value=c?c.desc||'':'';$('file').value='';$('msg').textContent='';
+  const src=c?B.src(c):'';$('pv').innerHTML=src?`<img src="${esc(src)}" alt="">`:'이미지';
+  renderForm(true);$('save').textContent=c?'수정 저장':'올리기';$('fdel').hidden=!c;delete $('fdel').dataset.sure;$('fdel').textContent='이 캐릭터 삭제';$('form').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function closeForm(){$('form').hidden=true;$('openForm').hidden=false;editId=null;}
+$('openForm').addEventListener('click',()=>openForm(null));
+$('cancel').addEventListener('click',closeForm);
+$('fdel').addEventListener('click',async()=>{const b=$('fdel');if(!editId)return;
+  if(!b.dataset.sure){b.dataset.sure=1;b.textContent='정말 삭제할까요?';return;}
+  b.textContent='삭제 중...';try{await B.delChar(editId);closeForm();}catch(err){b.textContent='삭제 실패';}});
+$('ngroup').addEventListener('change',()=>{$('ngname').hidden=$('ngroup').value!=='__new';});
+document.addEventListener('click',async e=>{
+  const ed=e.target.closest('[data-edit]'),dl=e.target.closest('[data-del]'),rm=e.target.closest('[data-rmtag]');
+  if(ed)openForm(data.chars.find(c=>c.id===ed.dataset.edit));
+  if(dl){if(dl.dataset.sure){dl.textContent='삭제 중...';try{await B.delChar(dl.dataset.del);}catch(err){dl.textContent='실패';}}
+    else{dl.dataset.sure=1;dl.textContent='정말 삭제?';}}
+  if(rm){if(rm.dataset.sure){const t=rm.dataset.rmtag;rm.textContent='지우는 중...';
+      try{await B.updateGroups(gs=>gs.map(g=>({...g,tags:g.tags.filter(x=>x!==t)})).filter(g=>g.tags.length));}catch(err){rm.textContent='실패';}}
+    else{rm.dataset.sure=1;rm.textContent=rm.dataset.rmtag+' 지울까요?';}}
+});
+async function shrink(file){
+  const bmp=await createImageBitmap(file);const s=Math.min(1,800/Math.max(bmp.width,bmp.height));
+  const cv=document.createElement('canvas');cv.width=Math.round(bmp.width*s);cv.height=Math.round(bmp.height*s);
+  cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);
+  return await new Promise(r=>cv.toBlob(r,'image/webp',.85));
+}
+$('file').addEventListener('change',async()=>{const f=$('file').files[0];if(!f)return;
+  try{newImg=await shrink(f);$('pv').innerHTML=`<img src="${URL.createObjectURL(newImg)}" alt="">`;}catch(err){$('pv').textContent='이 이미지는 못 읽어요';newImg=null;}});
+$('addTag').addEventListener('click',async()=>{
+  const v=$('newtag').value.trim().replace(/^#/,'');if(!v)return;
+  if(allTags().includes(v)){$('msg').textContent='이미 있는 태그예요';return;}
+  const gname=$('ngroup').value==='__new'?$('ngname').value.trim():$('ngroup').value;
+  if(!gname){$('msg').textContent='새 그룹 이름을 써 주세요';return;}
+  const keep=[...document.querySelectorAll('#ftags input:checked')].map(i=>i.value);$('msg').textContent='태그 저장 중...';
+  try{
+    await B.updateGroups(gs=>{if(gs.some(g=>g.tags.includes(v)))return gs;
+      return gs.some(g=>g.name===gname)?gs.map(g=>g.name===gname?{...g,tags:[...g.tags,v]}:g):[...gs,{name:gname,tags:[v]}];});
+    $('newtag').value='';$('ngname').value='';renderForm(false);if($('ngroup').value==='__new'){$('ngroup').value=gname;$('ngname').hidden=true;}
+    document.querySelectorAll('#ftags input').forEach(i=>{if(keep.includes(i.value)||i.value===v)i.checked=true;});$('msg').textContent='';
+  }catch(err){$('msg').textContent='태그를 저장하지 못했어요';}
+});
+$('mgr').addEventListener('change',async e=>{
+  const s=e.target.closest('[data-move]');if(!s)return;const t=s.dataset.move,to=s.value;s.disabled=true;$('msg').textContent='옮기는 중...';
+  try{await B.updateGroups(gs=>gs.map(g=>({...g,tags:g.name===to?(g.tags.includes(t)?g.tags:[...g.tags,t]):g.tags.filter(x=>x!==t)})).filter(g=>g.tags.length));$('msg').textContent='';}
+  catch(err){$('msg').textContent='옮기지 못했어요';}
+  renderForm(false);
+});
+$('newtag').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('addTag').click();}});
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();const name=$('fname').value.trim();if(!name)return;
+  $('save').disabled=true;$('msg').textContent='올리는 중...';
+  try{
+    const old=editId?data.chars.find(c=>c.id===editId):null;
+    const item={id:editId||Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,desc:$('fdesc').value.trim(),img:old?old.img||'':'',
+      platforms:[...document.querySelectorAll('#fplat input:checked')].map(i=>i.value),
+      tags:[...document.querySelectorAll('#ftags input:checked')].map(i=>i.value),ts:old?old.ts:Date.now()};
+    await B.saveChar(item,newImg);
+    $('msg').textContent='올렸어요!';setTimeout(closeForm,700);
+  }catch(err){$('msg').textContent=err.message==='perm'?'권한이 없어요':'저장하지 못했어요. 다시 시도해 주세요';}
+  $('save').disabled=false;
+});
+render();B.init();
+}
+</script>
+</body>
+</html>
