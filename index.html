@@ -105,6 +105,17 @@ button{cursor:pointer}
 .own{display:flex;gap:6px;margin-top:4px}
 .own button{flex:1;min-height:40px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:15px}
 .tip{margin:0;font-size:14px;color:var(--soft)}
+#all{touch-action:pan-y}
+#all.go-l{animation:gl .22s ease-out}#all.go-r{animation:gr .22s ease-out}
+@keyframes gl{from{transform:translateX(30px);opacity:.3}}@keyframes gr{from{transform:translateX(-30px);opacity:.3}}
+.pager{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin-top:18px}
+.pg{min-width:38px;min-height:38px;padding:0 8px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:16px;box-shadow:2px 2px 0 var(--line)}
+.pg[aria-current=page]{background:var(--pink);color:#fff;transform:rotate(-4deg)}
+.pg:disabled{opacity:.35;cursor:default}
+.dots{color:var(--soft);padding:0 2px}
+.jump{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:6px;font-size:14px;color:var(--soft)}
+.jump input{width:64px;font:16px "Gowun Dodum",sans-serif;padding:6px 8px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);text-align:center}
+.jump button{min-height:36px;padding:0 12px;border:2px solid var(--line);border-radius:10px;background:var(--mint);color:#2a1633;font-size:15px}
 .empty{grid-column:1/-1;text-align:center;padding:24px 12px;border:2.5px dashed var(--soft);border-radius:18px;color:var(--soft)}
 </style>
 <main class="wrap">
@@ -119,7 +130,9 @@ button{cursor:pointer}
 <details class="box" id="allbox">
 <summary><b>+</b>전체 캐릭터 <small id="count"></small></summary>
 <p class="tip" id="alltip" hidden>캐릭터를 누르면 자세한 설명을 볼 수 있어요</p>
+<input class="q" id="nameq" type="search" placeholder="이름 검색" autocomplete="off" aria-label="이름 검색" style="margin-top:10px">
 <div class="grid" id="all"></div>
+<nav class="pager" id="pager" aria-label="페이지" hidden></nav>
 </details>
 
 <style>
@@ -283,6 +296,38 @@ $('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeModal();})
 $('mClose').addEventListener('click',closeModal);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-open]');if(t)openModal(t.dataset.open);});
+/* ---------- 전체 캐릭터 페이지 ---------- */
+let page=1,lastPer=0;
+const ROWS=4;
+function cols(){const t=getComputedStyle($('all')).gridTemplateColumns;const n=t&&t!=='none'?t.trim().split(/\s+/).length:3;return Math.max(1,n);}
+function allList(){const q=$('nameq').value.trim().toLowerCase();return data.chars.filter(c=>!q||String(c.name||'').toLowerCase().includes(q));}
+function pageList(n,cur){const keep=new Set([1,n,cur-1,cur,cur+1]);if(cur<=3)[2,3,4].forEach(x=>keep.add(x));if(cur>=n-2)[n-1,n-2,n-3].forEach(x=>keep.add(x));
+  const ps=[...keep].filter(x=>x>=1&&x<=n).sort((a,b)=>a-b),out=[];ps.forEach((x,i)=>{if(i&&x-ps[i-1]>1)out.push('…');out.push(x);});return out;}
+function renderAll(dir){
+  const list=allList(),per=cols()*ROWS;lastPer=per;
+  const pages=Math.max(1,Math.ceil(list.length/per));page=Math.min(Math.max(1,page),pages);
+  const g=$('all');
+  if(!data.chars.length)g.innerHTML=`<div class="empty">${loaded?'아직 올라온 캐릭터가 없어요':'캐릭터를 불러오는 중이에요'}</div>`;
+  else if(!list.length)g.innerHTML=`<div class="empty">"${esc($('nameq').value.trim())}" 이름의 캐릭터가 없어요</div>`;
+  else g.innerHTML=list.slice((page-1)*per,page*per).map(card).join('');
+  if(dir){g.classList.remove('go-l','go-r');void g.offsetWidth;g.classList.add(dir>0?'go-l':'go-r');}
+  $('alltip').textContent=pages>1?'캐릭터를 누르면 자세한 설명을, 옆으로 밀면 다음 페이지를 볼 수 있어요':'캐릭터를 누르면 자세한 설명을 볼 수 있어요';
+  const pg=$('pager');pg.hidden=pages<2;
+  if(pages>1)pg.innerHTML=`<button class="pg" data-pg="${page-1}" aria-label="이전 페이지"${page<2?' disabled':''}>‹</button>`+
+    pageList(pages,page).map(x=>x==='…'?'<span class="dots">…</span>':`<button class="pg" data-pg="${x}"${x===page?' aria-current="page"':''} aria-label="${x}페이지">${x}</button>`).join('')+
+    `<button class="pg" data-pg="${page+1}" aria-label="다음 페이지"${page>=pages?' disabled':''}>›</button>
+    <div class="jump"><span>${page} / ${pages} 페이지</span><input type="number" id="jumpN" min="1" max="${pages}" inputmode="numeric" placeholder="번호" aria-label="이동할 페이지 번호"><button type="button" id="jumpGo">이동</button></div>`;
+}
+function goPage(n){const pages=Math.max(1,Math.ceil(allList().length/(cols()*ROWS)));n=Math.min(Math.max(1,n|0),pages);if(n===page)return;const d=n>page?1:-1;page=n;renderAll(d);}
+$('pager').addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(b&&!b.disabled)goPage(+b.dataset.pg);if(e.target.id==='jumpGo')goPage(+$('jumpN').value);});
+$('pager').addEventListener('keydown',e=>{if(e.target.id==='jumpN'&&e.key==='Enter'){e.preventDefault();goPage(+e.target.value);}});
+$('nameq').addEventListener('input',()=>{page=1;renderAll();});
+$('allbox').addEventListener('toggle',()=>renderAll());
+$('allbox').addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')goPage(page+1);if(e.key==='ArrowLeft')goPage(page-1);});
+let tx=0,ty=0;
+$('all').addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+$('all').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)goPage(page+(dx<0?1:-1));},{passive:true});
+const allRO=new ResizeObserver(()=>{if(!$('allbox').open)return;if(cols()*ROWS!==lastPer)renderAll();});allRO.observe($('all'));
 const arrow='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function renderTags(){
   const chars=data.chars,q=$('q').value.trim();
@@ -304,7 +349,7 @@ function render(){
   else{const r=chars.filter(c=>[...sel].every(t=>(c.tags||[]).includes(t)));
     $('hint').textContent=r.length?`${r.length}명 찾았어요 · 누르면 자세히 볼 수 있어요`:'0명 찾았어요';
     $('results').innerHTML=r.length?r.map(card).join(''):`<div class="empty">이 조합의 캐릭터는 아직 없어요</div>`;}
-  $('all').innerHTML=chars.length?chars.map(card).join(''):`<div class="empty">${loaded?'아직 올라온 캐릭터가 없어요':'캐릭터를 불러오는 중이에요'}</div>`;
+  renderAll();
   $('count').textContent=chars.length?`${chars.length}명`:'';$('alltip').hidden=!chars.length;
   if(openId){const c=data.chars.find(x=>x.id===openId);if(c)$('mBody').innerHTML=detail(c);else closeModal();}
   if(B.owner()&&!$('form').hidden)renderForm(false);
