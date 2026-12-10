@@ -71,6 +71,24 @@
         "학원"
       ],
       "ts": 1796871646771
+    },
+    {
+      "id": "mxgz6avz88ka",
+      "name": "서이안",
+      "desc": "납치하러 왔습니다.",
+      "img": "images/mxgz6avz88ka-mxgz6avz.webp",
+      "platforms": [
+        "lumo",
+        "caveduck",
+        "crack"
+      ],
+      "tags": [
+        "인외",
+        "외계인",
+        "집착",
+        "현대판타지"
+      ],
+      "ts": 1796871966623
     }
   ]
 }
