@@ -293,9 +293,13 @@ function detail(c){
    ${B.owner()?`<div class="own"><button data-edit="${esc(c.id)}">수정</button><button data-del="${esc(c.id)}">삭제</button></div>`:''}
   </div>`;
 }
+let pushed=false; // 상태창을 열 때 기록을 하나 넣어서, 뒤로가기가 창만 닫게 함
 function openModal(id){const c=data.chars.find(x=>x.id===id);if(!c)return;
-  if(!openId)lastFocus=document.activeElement;openId=id;$('mBody').innerHTML=detail(c);$('modal').hidden=false;document.body.style.overflow='hidden';$('mClose').focus();}
-function closeModal(){if(!openId)return;openId=null;$('modal').hidden=true;document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus();}
+  if(!openId){lastFocus=document.activeElement;try{history.pushState({nagneModal:1},'');pushed=true;}catch(e){pushed=false;}}
+  openId=id;$('mBody').innerHTML=detail(c);$('modal').hidden=false;document.body.style.overflow='hidden';$('mClose').focus();}
+function hideModal(){openId=null;$('modal').hidden=true;document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus();}
+function closeModal(){if(!openId)return;if(pushed){pushed=false;hideModal();try{history.back();}catch(e){}}else hideModal();}
+window.addEventListener('popstate',()=>{if(openId){pushed=false;hideModal();}});
 $('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeModal();});
 $('mClose').addEventListener('click',closeModal);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
