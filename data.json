@@ -106,6 +106,28 @@
         "로맨스"
       ],
       "ts": 1796872093995
+    },
+    {
+      "id": "mxgzd8l6ebga",
+      "name": "시안",
+      "desc": "씨발, 여기가 어디라고 싸돌아다녀?",
+      "img": "images/mxgzd8l6ebga-mxgzd8l6.webp",
+      "platforms": [
+        "lumo",
+        "univers",
+        "caveduck",
+        "crack"
+      ],
+      "tags": [
+        "수인",
+        "부부",
+        "순애",
+        "까칠",
+        "츤데레",
+        "로맨스",
+        "판타지"
+      ],
+      "ts": 1796872290234
     }
   ]
 }
