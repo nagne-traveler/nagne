@@ -219,10 +219,10 @@ footer{text-align:center;color:var(--soft);padding:48px 16px 40px;font-size:14px
 <script>
 {
 const PLATS=[
- {k:'lumo',n:'루모',c:'#ff4fa3',u:'https://lumo.gg/u/nagne'},
- {k:'univers',n:'유니챗',c:'#7cc6ff',u:'https://www.univers.chat/creator/a6eaf2a3-548c-4eef-8a5c-41754b13b2d8'},
- {k:'caveduck',n:'케이브덕',c:'#5ee6c1',u:'https://caveduck.io/ko/share/user/A_passing_traveler'},
- {k:'crack',n:'크랙',c:'#ffe14d',u:'https://crack.wrtn.ai/profile/8WYj1Qsz0Wc-GGKOSFVVRDJU?type=character'}];
+ {k:'lumo',n:'루모',c:'#ff4fa3',u:'https://lumo.gg/u/nagne',s:'https://lumo.gg/search'},
+ {k:'univers',n:'유니챗',c:'#7cc6ff',u:'https://www.univers.chat/creator/a6eaf2a3-548c-4eef-8a5c-41754b13b2d8',s:'https://www.univers.chat/'},
+ {k:'caveduck',n:'케이브덕',c:'#5ee6c1',u:'https://caveduck.io/ko/share/user/A_passing_traveler',s:'https://caveduck.io/ko/search'},
+ {k:'crack',n:'크랙',c:'#ffe14d',u:'https://crack.wrtn.ai/profile/8WYj1Qsz0Wc-GGKOSFVVRDJU?type=character',s:'https://crack.wrtn.ai/'}];
 const DEFAULT_GROUPS=[{"name": "종족", "tags": ["수인", "다인", "인외", "드래곤", "엘프", "요정", "악마", "천사"]}, {"name": "관계", "tags": ["부부", "연인", "소꿉친구", "혐관", "연상", "연하"]}, {"name": "성향", "tags": ["순애", "까칠", "다정", "집착", "츤데레", "쿨데레", "얀데레"]}, {"name": "장르", "tags": ["로맨스", "판타지", "현대판타지", "괴담"]}, {"name": "설정", "tags": ["학원", "메이드", "게임"]}];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -288,15 +288,15 @@ const B={
 
 
 function pic(c){const src=B.src(c);return src?`<img src="${esc(src)}" alt="" loading="lazy">`:esc((c.name||'?').slice(0,1));}
-function card(c){return `<button class="tile" data-open="${esc(c.id)}"><span class="pic">${pic(c)}${c.anon?'<span class="anonb">익명</span>':''}</span><b>${esc(c.name)}</b></button>`;}
+function card(c){return `<button class="tile" data-open="${esc(c.id)}"><span class="pic">${pic(c)}</span><b>${esc(c.name)}</b></button>`;}
 let openId=null,lastFocus=null;
 function detail(c){
   const ps=PLATS.filter(p=>(c.platforms||[]).includes(p.k));
-  const go=c.anon?ps.map(p=>`<span class="nolink" style="--c:${p.c}">${p.n}</span>`).join(''):ps.map(p=>`<a href="${p.u}" style="--c:${p.c}"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z" fill="currentColor"/></svg>${p.n}에서 플레이</a>`).join('');
+  const go=c.anon?ps.map(p=>`<a href="${p.s}" style="--c:${p.c}" data-autocopy="${esc(c.name)}"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z" fill="currentColor"/></svg>${p.n}에서 검색</a>`).join(''):ps.map(p=>`<a href="${p.u}" style="--c:${p.c}"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z" fill="currentColor"/></svg>${p.n}에서 플레이</a>`).join('');
   return `<div class="big">${pic(c)}${c.anon?'<span class="anonb">익명</span>':''}</div><div class="in">
    <h3>${esc(c.name)}</h3>${c.desc?`<p>${esc(c.desc)}</p>`:''}
    ${(c.tags||[]).length?`<div class="stat">태그</div><div class="mini">${c.tags.map(t=>`<span>#${esc(t)}</span>`).join('')}</div>`:''}
-   ${go?`<div class="stat">플레이할 수 있는 곳</div>${c.anon?`<p class="anonnote">익명으로 올린 작품이라 작품 이름을 검색해야 나와요</p>`:''}<div class="go">${go}</div>${c.anon?`<button class="copy" data-copy="${esc(c.name)}">작품 이름 복사하기</button>`:''}`:''}
+   ${go?`<div class="stat">플레이할 수 있는 곳</div>${c.anon?`<p class="anonnote">익명으로 올린 작품이라 작품 이름을 검색해야 나와요. 아래 버튼을 누르면 작품 이름이 복사되고 검색 페이지로 이동해요.</p>`:''}<div class="go">${go}</div>${c.anon?`<button class="copy" data-copy="${esc(c.name)}">작품 이름 복사하기</button>`:''}`:''}
    ${B.owner()?`<div class="own"><button data-edit="${esc(c.id)}">수정</button><button data-del="${esc(c.id)}">삭제</button></div>`:''}
   </div>`;
 }
@@ -311,6 +311,7 @@ $('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeModal();})
 $('mClose').addEventListener('click',closeModal);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-open]');if(t)openModal(t.dataset.open);
+  const ac=e.target.closest('[data-autocopy]');if(ac){try{navigator.clipboard.writeText(ac.dataset.autocopy).catch(()=>{});}catch(err){}}
   const cp=e.target.closest('[data-copy]');if(cp){const v=cp.dataset.copy;
     const done=ok=>{cp.textContent=ok?'복사했어요! 플랫폼에서 붙여넣어 검색하세요':'작품 이름: '+v;};
     try{navigator.clipboard.writeText(v).then(()=>done(true),()=>done(false));}catch(err){done(false);}}});
