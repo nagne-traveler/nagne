@@ -83,7 +83,7 @@ button{cursor:pointer}
 .clear{border:0;background:none;color:var(--pink);text-decoration:underline;font:15px "Gowun Dodum",sans-serif;min-height:36px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,86px),1fr));gap:12px 10px;margin-top:12px}
 .tile{display:flex;flex-direction:column;gap:6px;padding:0;border:0;background:none;color:var(--ink);text-align:center;cursor:pointer}
-.tile .pic{aspect-ratio:1;border:2.5px solid var(--line);border-radius:18px;box-shadow:3px 3px 0 var(--line);overflow:hidden;background:var(--lemon);display:grid;place-items:center;font:34px Jua,sans-serif;color:#2a1633;transition:transform .15s}
+.tile .pic{position:relative;aspect-ratio:1;border:2.5px solid var(--line);border-radius:18px;box-shadow:3px 3px 0 var(--line);overflow:hidden;background:var(--lemon);display:grid;place-items:center;font:34px Jua,sans-serif;color:#2a1633;transition:transform .15s}
 .tile .pic img{width:100%;height:100%;object-fit:cover;display:block}
 .tile:hover .pic{transform:rotate(-3deg) translateY(-3px)}
 .tile:active .pic{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
@@ -94,7 +94,7 @@ button{cursor:pointer}
 @keyframes pop{from{transform:scale(.9);opacity:0}}
 .sheet .x{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;border-radius:50%;border:2.5px solid var(--line);background:var(--pink);color:#fff;display:grid;place-items:center;box-shadow:2px 2px 0 var(--line)}
 .sheet .x svg{width:16px;height:16px}
-.sheet .big{aspect-ratio:1;background:var(--lemon);border-bottom:3px solid var(--line);display:grid;place-items:center;font:72px Jua,sans-serif;color:#2a1633}
+.sheet .big{position:relative;aspect-ratio:1;background:var(--lemon);border-bottom:3px solid var(--line);display:grid;place-items:center;font:72px Jua,sans-serif;color:#2a1633}
 .sheet .big img{width:100%;height:100%;object-fit:cover;display:block}
 .sheet .in{padding:16px 18px 20px;display:flex;flex-direction:column;gap:10px}
 .sheet h3{margin:0;font-size:26px;line-height:1.15}
@@ -107,6 +107,11 @@ button{cursor:pointer}
 .go a svg{width:10px;height:10px}
 .go a:active{transform:translate(2px,2px);box-shadow:none}
 .own{display:flex;gap:6px;margin-top:4px}
+.anonb{position:absolute;right:12px;bottom:12px;background:#2a1633;color:#fff;font:16px Jua,sans-serif;padding:3px 13px;border-radius:999px;border:2px solid #fff;transform:rotate(-4deg);box-shadow:2px 2px 0 var(--pink)}
+.tile .anonb{right:4px;bottom:4px;font-size:11px;padding:0 7px;border-width:1.5px;box-shadow:1px 1px 0 var(--pink)}
+.anonnote{margin:0;font-size:14px!important;background:var(--bg);border:1.5px dashed var(--line);border-radius:12px;padding:8px 12px}
+.go .nolink{display:inline-flex;align-items:center;min-height:34px;font:14px Jua,sans-serif;color:#2a1633;background:var(--c);border:2px solid var(--line);border-radius:12px;padding:0 11px}
+.copy{align-self:flex-start;min-height:38px;padding:0 14px;border:2px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font-size:14px;box-shadow:2px 2px 0 var(--line)}
 .own button{flex:1;min-height:40px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:15px}
 .tip{margin:0;font-size:14px;color:var(--soft)}
 #all{touch-action:pan-y}
@@ -193,7 +198,8 @@ footer{text-align:center;color:var(--soft);padding:48px 16px 40px;font-size:14px
 </div>
 <div><label for="fname">캐릭터 이름</label><input type="text" id="fname" maxlength="40" required></div>
 <div><label for="fdesc">간단한 설명</label><textarea id="fdesc" maxlength="300"></textarea></div>
-<div><span class="lab">지금 플레이할 수 있는 곳</span><div class="chk" id="fplat"></div></div>
+<div><span class="lab">지금 플레이할 수 있는 곳</span><div class="chk" id="fplat"></div>
+<div class="chk" style="margin-top:8px"><input type="checkbox" id="fanon"><label for="fanon">익명으로 올린 작품</label></div></div>
 <div><span class="lab">태그</span><div id="ftags"></div>
 <div class="addtag">
 <select id="ngroup" aria-label="태그 그룹"></select>
@@ -282,14 +288,15 @@ const B={
 
 
 function pic(c){const src=B.src(c);return src?`<img src="${esc(src)}" alt="" loading="lazy">`:esc((c.name||'?').slice(0,1));}
-function card(c){return `<button class="tile" data-open="${esc(c.id)}"><span class="pic">${pic(c)}</span><b>${esc(c.name)}</b></button>`;}
+function card(c){return `<button class="tile" data-open="${esc(c.id)}"><span class="pic">${pic(c)}${c.anon?'<span class="anonb">익명</span>':''}</span><b>${esc(c.name)}</b></button>`;}
 let openId=null,lastFocus=null;
 function detail(c){
-  const go=PLATS.filter(p=>(c.platforms||[]).includes(p.k)).map(p=>`<a href="${p.u}" style="--c:${p.c}"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z" fill="currentColor"/></svg>${p.n}에서 플레이</a>`).join('');
-  return `<div class="big">${pic(c)}</div><div class="in">
+  const ps=PLATS.filter(p=>(c.platforms||[]).includes(p.k));
+  const go=c.anon?ps.map(p=>`<span class="nolink" style="--c:${p.c}">${p.n}</span>`).join(''):ps.map(p=>`<a href="${p.u}" style="--c:${p.c}"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z" fill="currentColor"/></svg>${p.n}에서 플레이</a>`).join('');
+  return `<div class="big">${pic(c)}${c.anon?'<span class="anonb">익명</span>':''}</div><div class="in">
    <h3>${esc(c.name)}</h3>${c.desc?`<p>${esc(c.desc)}</p>`:''}
    ${(c.tags||[]).length?`<div class="stat">태그</div><div class="mini">${c.tags.map(t=>`<span>#${esc(t)}</span>`).join('')}</div>`:''}
-   ${go?`<div class="stat">플레이할 수 있는 곳</div><div class="go">${go}</div>`:''}
+   ${go?`<div class="stat">플레이할 수 있는 곳</div>${c.anon?`<p class="anonnote">익명으로 올린 작품이라 작품 이름을 검색해야 나와요</p>`:''}<div class="go">${go}</div>${c.anon?`<button class="copy" data-copy="${esc(c.name)}">작품 이름 복사하기</button>`:''}`:''}
    ${B.owner()?`<div class="own"><button data-edit="${esc(c.id)}">수정</button><button data-del="${esc(c.id)}">삭제</button></div>`:''}
   </div>`;
 }
@@ -303,7 +310,10 @@ window.addEventListener('popstate',()=>{if(openId){pushed=false;hideModal();}});
 $('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeModal();});
 $('mClose').addEventListener('click',closeModal);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
-document.addEventListener('click',e=>{const t=e.target.closest('[data-open]');if(t)openModal(t.dataset.open);});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-open]');if(t)openModal(t.dataset.open);
+  const cp=e.target.closest('[data-copy]');if(cp){const v=cp.dataset.copy;
+    const done=ok=>{cp.textContent=ok?'복사했어요! 플랫폼에서 붙여넣어 검색하세요':'작품 이름: '+v;};
+    try{navigator.clipboard.writeText(v).then(()=>done(true),()=>done(false));}catch(err){done(false);}}});
 /* ---------- 전체 캐릭터 페이지 ---------- */
 let page=1,lastPer=0;
 const ROWS=4;
@@ -386,7 +396,7 @@ $('clear').addEventListener('click',()=>{sel.clear();render();});
 
 function openForm(c){
   editId=c?c.id:null;newImg=null;$('form').hidden=false;$('openForm').hidden=true;
-  $('fname').value=c?c.name:'';$('fdesc').value=c?c.desc||'':'';$('file').value='';$('msg').textContent='';
+  $('fname').value=c?c.name:'';$('fanon').checked=!!(c&&c.anon);$('fdesc').value=c?c.desc||'':'';$('file').value='';$('msg').textContent='';
   const src=c?B.src(c):'';$('pv').innerHTML=src?`<img src="${esc(src)}" alt="">`:'이미지';
   renderForm(true);$('save').textContent=c?'수정 저장':'올리기';$('fdel').hidden=!c;delete $('fdel').dataset.sure;$('fdel').textContent='이 캐릭터 삭제';$('form').scrollIntoView({behavior:'smooth',block:'start'});
 }
@@ -441,7 +451,7 @@ $('form').addEventListener('submit',async e=>{
     const old=editId?data.chars.find(c=>c.id===editId):null;
     const item={id:editId||Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,desc:$('fdesc').value.trim(),img:old?old.img||'':'',
       platforms:[...document.querySelectorAll('#fplat input:checked')].map(i=>i.value),
-      tags:[...document.querySelectorAll('#ftags input:checked')].map(i=>i.value),ts:old?old.ts:Date.now()};
+      tags:[...document.querySelectorAll('#ftags input:checked')].map(i=>i.value),anon:$('fanon').checked,ts:old?old.ts:Date.now()};
     await B.saveChar(item,newImg);
     $('msg').textContent='올렸어요!';setTimeout(closeForm,700);
   }catch(err){$('msg').textContent=err.message==='perm'?'권한이 없어요':'저장하지 못했어요. 다시 시도해 주세요';}
