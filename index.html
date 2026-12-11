@@ -44,10 +44,9 @@ button{cursor:pointer}
 @media(min-width:600px){.lp{flex-basis:auto;height:auto;margin-left:8px}}
 </style>
 <header class="wrap top">
-<h1>
-<svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="#ff4fa3" stroke="#2a1633" stroke-width="1.5"/></svg>
-지나가는 나그네<br><span>캐릭터 도감</span>
-</h1>
+<svg class="spk s1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></svg><svg class="spk s2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></svg><svg class="spk s3" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></svg><svg class="spk s4" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></svg>
+<img class="mainp" src="deco/main.webp" alt="" width="560" height="433">
+<h1>지나가는 나그네<br><span>캐릭터 도감</span></h1>
 <nav class="links" aria-label="링크">
 <a class="lx" href="https://x.com/pass_trave1er">X @pass_trave1er</a>
 <span class="lp">만나는 곳</span>
@@ -58,6 +57,64 @@ button{cursor:pointer}
 </nav>
 </header>
 
+<style>
+/* 우주 테마: 보랏빛 밤하늘 위에 행성 그림, 유리 같은 반투명 카드 */
+:root{color-scheme:dark;--bg:rgba(255,255,255,.07);--ink:#efeaff;--paper:rgba(24,18,62,.72);--dot:rgba(185,164,255,.16);--soft:#aea4d8;--pink:#ff8ccf;--lemon:#ffe7a3;--mint:#7eeed6;--sky:#8fd0ff;--line:rgba(196,176,255,.36);--glow:0 0 26px rgba(140,110,255,.16)}
+:root body{background:#0a0820 radial-gradient(1100px 620px at 50% -8%,#2b2070 0%,transparent 62%) fixed;color:var(--ink)}
+.sky{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(800px 520px at 100% 55%,rgba(80,26,110,.55),transparent 62%),radial-gradient(760px 520px at 0% 95%,rgba(18,52,100,.6),transparent 60%)}
+.sky::before,.sky::after{content:"";position:absolute;inset:0;background-image:radial-gradient(1.3px 1.3px at 23px 41px,#fff 60%,transparent 62%),radial-gradient(1px 1px at 131px 87px,#e6dcff 60%,transparent 62%),radial-gradient(1.6px 1.6px at 197px 19px,#fff 60%,transparent 62%),radial-gradient(1px 1px at 71px 173px,#cfe8ff 60%,transparent 62%),radial-gradient(1.2px 1.2px at 167px 209px,#ffd6ef 60%,transparent 62%);background-size:230px 230px;opacity:.75}
+.sky::after{background-size:310px 310px;background-position:90px 140px;animation:tw 3.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.15}}
+header,main,footer{position:relative;z-index:1}
+:root .top{position:relative;padding-top:clamp(18px,4vw,40px)}
+.mainp{display:block;width:min(64vw,270px);height:auto;margin:0 auto 10px;animation:fl 6s ease-in-out infinite;filter:drop-shadow(0 0 30px rgba(170,140,255,.45))}
+@keyframes fl{50%{transform:translateY(-10px) rotate(1deg)}}
+:root .top h1{color:#fff;text-shadow:0 0 18px rgba(185,160,255,.65)}
+:root .top h1 span{background:linear-gradient(90deg,#ff9bd4,#c2aaff 55%,#8fd0ff);color:#1a1240;border:0;box-shadow:0 0 24px rgba(255,155,212,.45)}
+:root .links .lx{background:rgba(255,255,255,.1);border:1px solid var(--line);box-shadow:0 0 16px rgba(255,140,207,.35)}
+:root .links a{background:rgba(185,164,255,.12)}
+:root .nc{background:var(--paper);border:1px solid var(--line);box-shadow:var(--glow);backdrop-filter:blur(6px);text-align:center;padding:12px 12px 14px}
+:root .nc h2{justify-content:center}
+:root .nc h2::before{display:none}
+:root .nc.mk h2{color:#ffb6de}:root .nc.pl h2{color:#a4f4e3}
+:root .nedit,:root .clear,:root .logout{color:#ffb6de}
+:root .box{background:var(--paper);border:1px solid var(--line);box-shadow:var(--glow),inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(6px)}
+:root .box>summary{color:#fff}
+.box>summary .sp{flex:none;width:22px;height:22px;margin:0 2px;fill:#fff;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 12px rgba(200,170,255,.9));animation:twk 2.6s ease-in-out infinite}
+#allbox .sp{animation-delay:-1.3s}
+.hs{width:13px;height:13px;fill:#fff;filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 10px rgba(255,180,222,.9));animation:twk 2.4s ease-in-out infinite}
+.nc.pl .hs{filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 10px rgba(126,238,214,.9));animation-delay:-1s}
+.spk{position:absolute;fill:#fff;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 14px rgba(200,170,255,.9));animation:twk 3s ease-in-out infinite;pointer-events:none}
+.s1{width:22px;height:22px;top:12%;left:14%}.s2{width:14px;height:14px;top:5%;right:20%;animation-delay:-.8s}.s3{width:18px;height:18px;top:38%;right:9%;animation-delay:-1.6s}.s4{width:10px;height:10px;top:44%;left:8%;animation-delay:-2.2s}
+@keyframes twk{0%,100%{transform:scale(1) rotate(0);opacity:1}50%{transform:scale(.55) rotate(20deg);opacity:.55}}
+.chev{flex:none;width:11px;height:11px;margin:0 8px 4px auto;border-right:2.5px solid var(--soft);border-bottom:2.5px solid var(--soft);transform:rotate(45deg);transition:transform .2s}
+.box[open]>summary .chev{transform:rotate(-135deg);margin-bottom:-4px}
+:root .q,:root .jump input,:root form input[type=text],:root form select,:root textarea,:root .setup input{background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--ink)}
+:root form select option{background:#151040}
+:root .grp{border-top:1px dashed var(--dot)}
+:root .gh{color:#d9d0ff}
+:root .tag,:root .pg,:root .mini span,:root .chk label,:root .own button,:root .copy,:root .row .cancel{background:var(--bg);border:1px solid var(--line);box-shadow:none;color:var(--ink)}
+:root .tag[aria-pressed=true],:root .pg[aria-current=page],:root .chk input:checked+label,:root .row .save,:root .setup button{background:linear-gradient(90deg,#ff8ccf,#b48cff);border-color:transparent;color:#1a1240;box-shadow:0 0 12px rgba(255,140,207,.45)}
+:root .tile .pic{border:1px solid var(--line);box-shadow:0 0 18px rgba(150,120,255,.28);background:linear-gradient(135deg,#2a1f6e,#4a2a7a);color:#efeaff}
+:root .tile:active .pic{transform:scale(.97);box-shadow:0 0 8px rgba(150,120,255,.4)}
+:root .tile b{color:#efeaff}
+:root .empty{border:1px dashed var(--line)}
+:root .modal{background:rgba(5,4,20,.72);backdrop-filter:blur(3px)}
+:root .sheet{background:linear-gradient(180deg,#171145,#0b0a24);border:1px solid var(--line);box-shadow:0 0 44px rgba(150,120,255,.35)}
+:root .sheet .big{border-bottom:1px solid var(--line);background:linear-gradient(135deg,#2a1f6e,#4a2a7a);color:#efeaff}
+:root .sheet .x{background:rgba(255,140,207,.92);border:0;box-shadow:0 0 16px rgba(255,140,207,.6);color:#1a1240}
+:root .stat{color:#c2aaff}
+:root .go a,:root .go .nolink{border:0;color:#1a1240;box-shadow:0 0 12px rgba(200,170,255,.35)}
+:root .anonb{background:rgba(10,8,32,.88);border:1px solid #ffb6de;box-shadow:0 0 12px rgba(255,140,207,.6)}
+:root .anonnote{background:rgba(255,255,255,.05);border:1px dashed var(--line)}
+:root .open{background:linear-gradient(90deg,#ffe7a3,#ff9bd4);border:0;box-shadow:0 0 22px rgba(255,155,212,.4);color:#1a1240}
+:root form,:root .setup,:root .nform{background:var(--paper);border:1px solid var(--line);box-shadow:var(--glow);backdrop-filter:blur(6px)}
+:root .addtag button,:root .jump button{background:rgba(126,238,214,.85);border:0;box-shadow:none;color:#0a2a24}
+:root .drop .pv{border:1px dashed var(--line);background:var(--bg)}
+:root .mg{border:1px dashed var(--line)}
+:root footer{color:var(--soft)}
+</style>
+<div class="sky" aria-hidden="true"></div>
 <style>
 .box{margin-top:24px;background:var(--paper);border:3px solid var(--line);border-radius:24px;box-shadow:5px 5px 0 var(--line);padding:2px 16px}
 .box>summary{cursor:pointer;list-style:none;font:24px Jua,sans-serif;padding:14px 0;display:flex;align-items:center;gap:10px;min-height:44px}
@@ -127,9 +184,32 @@ button{cursor:pointer}
 .jump button{min-height:36px;padding:0 12px;border:2px solid var(--line);border-radius:10px;background:var(--mint);color:#2a1633;font-size:15px}
 .empty{grid-column:1/-1;text-align:center;padding:24px 12px;border:2.5px dashed var(--soft);border-radius:18px;color:var(--soft)}
 </style>
+<style>
+.now{margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.nc{background:var(--paper);border:2.5px solid var(--line);border-radius:18px;box-shadow:3px 3px 0 var(--line);padding:10px 14px 12px}
+.nc h2{display:flex;align-items:center;gap:6px;margin:0 0 4px;font-size:16px}
+.nc h2::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;border:2px solid var(--line);background:var(--pink)}
+.nc.pl h2::before{background:var(--mint)}
+.nc p{margin:0;font-size:14px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
+.nedit{grid-column:1/-1;justify-self:end;border:0;background:none;color:var(--pink);text-decoration:underline;font:14px "Gowun Dodum",sans-serif;min-height:32px;margin-top:-4px}
+.nform{grid-column:1/-1;display:grid;gap:10px;background:var(--paper);border:2.5px solid var(--line);border-radius:18px;padding:14px}
+.nform label{font:15px Jua,sans-serif}
+.nform textarea{width:100%;min-height:70px;font:16px "Gowun Dodum",sans-serif;padding:8px 10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);resize:vertical;margin-top:4px}
+.nform .row button{min-height:40px;padding:0 16px;border:2px solid var(--line);border-radius:12px;font-size:16px}
+</style>
 <main class="wrap">
+<section class="now" aria-label="작업 소식">
+<div class="nc mk"><h2><svg class="hs" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></svg>만드는 중</h2><p id="sMaking"></p></div>
+<div class="nc pl"><h2><svg class="hs" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></svg>만들 예정</h2><p id="sPlanned"></p></div>
+<button class="nedit" id="nEdit" type="button" hidden>만드는 중 · 만들 예정 수정</button>
+<div class="nform" id="nForm" hidden>
+<label>만드는 중<textarea id="nMaking" maxlength="200"></textarea></label>
+<label>만들 예정<textarea id="nPlanned" maxlength="200"></textarea></label>
+<div class="row"><button class="save" type="button" id="nSave">저장</button><button class="cancel" type="button" id="nCancel">취소</button><span class="msg" id="nMsg"></span></div>
+</div>
+</section>
 <details class="box" id="tagbox">
-<summary><b>+</b>태그로 찾기 <small id="selinfo"></small></summary>
+<summary><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></svg>태그로 찾기 <small id="selinfo"></small><i class="chev" aria-hidden="true"></i></summary>
 <input class="q" id="q" type="search" placeholder="태그 검색" autocomplete="off">
 <div id="groups" style="margin-top:8px"></div>
 <div class="bar"><span id="hint">여러 개 고르면 전부 해당하는 캐릭터만 나와요</span><button class="clear" id="clear" hidden>선택 해제</button></div>
@@ -137,7 +217,7 @@ button{cursor:pointer}
 </details>
 
 <details class="box" id="allbox" open>
-<summary><b>+</b>전체 캐릭터 <small id="count"></small></summary>
+<summary><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></svg>전체 캐릭터 <small id="count"></small><i class="chev" aria-hidden="true"></i></summary>
 <p class="tip" id="alltip" hidden>캐릭터를 누르면 자세한 설명을 볼 수 있어요</p>
 <input class="q" id="nameq" type="search" placeholder="이름 검색" autocomplete="off" aria-label="이름 검색" style="margin-top:10px">
 <div class="grid" id="all"></div>
@@ -231,8 +311,9 @@ const norm=d=>{ // 예전 형식(tags 배열)도 읽기
   if(d&&Array.isArray(d.tags))return [{name:'태그',tags:d.tags.map(String)}];
   return null;};
 const allTags=()=>data.groups.flatMap(g=>g.tags);
-let data={groups:JSON.parse(JSON.stringify(DEFAULT_GROUPS)),chars:[]},sel=new Set(),shut=new Set(),loaded=false,editId=null,newImg=null;
-function set(p){if(p){if(p.chars)data.chars=p.chars;if(p.groups)data.groups=p.groups;}loaded=true;
+let data={groups:JSON.parse(JSON.stringify(DEFAULT_GROUPS)),chars:[],status:{making:'하이틴 오해/착각',planned:'사방신, 나폴리탄 괴담\n게임물, 메이드 카페'}},sel=new Set(),shut=new Set(),loaded=false,editId=null,newImg=null;
+const normStatus=x=>x&&typeof x==='object'?{making:String(x.making||''),planned:String(x.planned||'')}:null;
+function set(p){if(p){if(p.chars)data.chars=p.chars;if(p.groups)data.groups=p.groups;const st=normStatus(p.status);if(st)data.status=st;}loaded=true;
   const all=allTags();sel.forEach(t=>{if(!all.includes(t))sel.delete(t)});render();}
 
 
@@ -247,7 +328,7 @@ async function gh(path,opt={}){
   if(!res.ok)throw new Error(String(res.status));return res.json();
 }
 async function readData(){const f=await gh('data.json?ref=main&t='+Date.now());return {json:JSON.parse(dec(f.content)),sha:f.sha};}
-const shape=j=>({groups:norm(j)||[],chars:Array.isArray(j&&j.chars)?j.chars:[]});
+const shape=j=>{const o={groups:norm(j)||[],chars:Array.isArray(j&&j.chars)?j.chars:[]};const st=normStatus(j&&j.status);if(st)o.status=st;return o;};
 async function writeData(change,msg){
   for(let i=0;i<3;i++){
     const {json,sha}=await readData();const next=change(shape(json));
@@ -273,10 +354,11 @@ const B={
     showAdmin();
     try{
       if(B.owner()){try{set(shape((await readData()).json));return;}catch(e){}}
-      const r=await fetch('data.json?t='+Date.now());const j=shape(await r.json());set({chars:j.chars,groups:j.groups.length?j.groups:null});
+      const r=await fetch('data.json?t='+Date.now());const j=shape(await r.json());set({chars:j.chars,groups:j.groups.length?j.groups:null,status:j.status});
     }catch(e){set(null);}
   },
   updateGroups:fn=>writeData(j=>({...j,groups:fn(j.groups)}),'태그 정리'),
+  saveStatus:st=>writeData(j=>({...j,status:st}),'만드는 중 · 만들 예정 수정'),
   async saveChar(item,blob){
     if(blob){const path=`images/${item.id}-${Date.now().toString(36)}.webp`;
       await gh(path,{method:'PUT',body:JSON.stringify({message:'이미지: '+item.name,content:await blob64(blob),branch:'main'})});
@@ -361,6 +443,8 @@ function renderTags(){
 function render(){
   data.chars.sort((a,b)=>(b.ts||0)-(a.ts||0));
   const chars=data.chars;
+  $('sMaking').textContent=data.status.making||'—';$('sPlanned').textContent=data.status.planned||'—';
+  $('nEdit').hidden=!B.owner()||!$('nForm').hidden;
   renderTags();
   $('clear').hidden=!sel.size;
   $('selinfo').textContent=sel.size?[...sel].map(t=>'#'+t).join(' '):'';
@@ -393,6 +477,12 @@ $('groups').addEventListener('click',e=>{
   if(g){const v=g.dataset.g;shut.has(v)?shut.delete(v):shut.add(v);renderTags();}
 });
 $('q').addEventListener('input',renderTags);
+$('nEdit').addEventListener('click',()=>{$('nMaking').value=data.status.making;$('nPlanned').value=data.status.planned;$('nMsg').textContent='';$('nForm').hidden=false;$('nEdit').hidden=true;$('nMaking').focus();});
+$('nCancel').addEventListener('click',()=>{$('nForm').hidden=true;render();});
+$('nSave').addEventListener('click',async()=>{const st={making:$('nMaking').value.trim(),planned:$('nPlanned').value.trim()};
+  $('nSave').disabled=true;$('nMsg').textContent='저장 중...';
+  try{await B.saveStatus(st);$('nForm').hidden=true;render();}catch(err){$('nMsg').textContent=err.message==='perm'?'권한이 없어요':'저장하지 못했어요';}
+  $('nSave').disabled=false;});
 $('clear').addEventListener('click',()=>{sel.clear();render();});
 
 function openForm(c){
