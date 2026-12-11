@@ -238,23 +238,6 @@
       "ts": 1796873061960
     },
     {
-      "id": "mxgzwuxtk3d9",
-      "name": "로넌",
-      "desc": "Don't. Fucking. Touch me.",
-      "img": "images/mxgzwuxtk3d9-mxgzwuxt.webp",
-      "platforms": [
-        "crack"
-      ],
-      "tags": [
-        "혐관",
-        "까칠",
-        "하이틴",
-        "오해",
-        "착각"
-      ],
-      "ts": 1796873205665
-    },
-    {
       "id": "mxh070hwzosg",
       "name": "세계의 기억 관리자",
       "desc": "세계의 기억 관리자인 당신이 기억을 잃었습니다",
@@ -312,6 +295,25 @@
       ],
       "anon": false,
       "ts": 1796873960315
+    },
+    {
+      "id": "mxgzwuxtk3d9",
+      "name": "로넌",
+      "desc": "Don't. Fucking. Touch me.",
+      "img": "images/mxgzwuxtk3d9-mxgzwuxt.webp",
+      "platforms": [
+        "lumo",
+        "crack"
+      ],
+      "tags": [
+        "혐관",
+        "까칠",
+        "하이틴",
+        "오해",
+        "착각"
+      ],
+      "anon": false,
+      "ts": 1796873205665
     }
   ]
 }
