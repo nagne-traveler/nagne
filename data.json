@@ -304,6 +304,7 @@
       "platforms": [
         "lumo",
         "univers",
+        "caveduck",
         "crack"
       ],
       "tags": [
