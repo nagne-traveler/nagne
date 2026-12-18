@@ -1,0 +1,427 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Gowun+Batang:wght@700&family=Playfair+Display:ital,wght@0,700;1,500&display=swap');
+.rk *{box-sizing:border-box}
+.rk{font-family:'Gowun Dodum','Apple SD Gothic Neo','Malgun Gothic',sans-serif}
+.rk-serif{font-family:'Playfair Display','Gowun Batang',serif}
+.rk summary{list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rk summary::-webkit-details-marker{display:none}
+.rk summary::marker{content:''}
+.rk details>summary .rk-chev{display:inline-block;transition:transform .35s ease}
+.rk details[open]>summary .rk-chev{transform:rotate(180deg)}
+.rk details[open]>summary{box-shadow:0 6px 18px rgba(232,94,140,.28)!important}
+.rk details[open]>.rk-body{animation:rkOpen .45s ease both}
+@keyframes rkOpen{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+/* 떨어지는 하트 & 반짝이 */
+.rk-fall{animation:rkFall 9s linear infinite}
+@keyframes rkFall{
+ 0%{top:-6%;opacity:0;transform:translateX(0) rotate(0deg) scale(.8)}
+ 10%{opacity:1}
+ 30%{transform:translateX(18px) rotate(40deg) scale(1)}
+ 55%{transform:translateX(-14px) rotate(-30deg) scale(1.05)}
+ 80%{transform:translateX(12px) rotate(25deg) scale(.95);opacity:.95}
+ 100%{top:104%;opacity:0;transform:translateX(-6px) rotate(-10deg) scale(.8)}}
+.rk-twinkle{animation:rkTwinkle 2.6s ease-in-out infinite}
+@keyframes rkTwinkle{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(45deg)}}
+
+/* 반짝이는 타이틀 */
+.rk-shine{background:linear-gradient(100deg,#e2507f 0%,#ff9ec0 25%,#fff0f6 45%,#ff9ec0 60%,#c43f73 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:rkShine 4.5s linear infinite}
+@keyframes rkShine{from{background-position:100% 0}to{background-position:-150% 0}}
+
+.rk-beat{display:inline-block;animation:rkBeat 1.4s ease-in-out infinite}
+@keyframes rkBeat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.15)}}
+.rk-float{animation:rkFloat 3.2s ease-in-out infinite}
+@keyframes rkFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.rk-glow{animation:rkGlow 2.4s ease-in-out infinite}
+@keyframes rkGlow{0%,100%{box-shadow:0 6px 18px rgba(232,94,140,.35)}50%{box-shadow:0 6px 30px rgba(255,120,170,.75)}}
+</style>
+
+<div class="rk" style="max-width:560px;margin:0 auto;padding:0;background:linear-gradient(180deg,#fff4f8 0%,#ffe9f1 40%,#fff6fa 100%);color:#5b3a4a;font-size:14.5px;line-height:1.75;border-radius:22px;overflow:hidden;border:1px solid #ffd3e2;word-break:keep-all">
+
+<!-- ✦ 공지 ✦ -->
+<div style="padding:14px 14px 4px">
+ <div style="background:#fff;border:1.5px dashed #ff9fbf;border-radius:14px;padding:10px 12px;font-size:13px;color:#b23b68;line-height:1.6">
+  <div>⚠️ <b>5번 GUIDE</b>의 유저노트 지침 &amp; 추천 모델 꼭 읽어주세요! <span style="color:#c98aa3">(글자 수 · 번역 오류 관련)</span></div>
+  <div style="margin-top:4px">⚠️ 첫 인사가 나뉘어 있어요 → <b>레오 / 카이 / 아라타 / 전체</b></div>
+ </div>
+</div>
+
+<!-- ✦ HERO ✦ -->
+<div style="position:relative;overflow:hidden;padding:12px 14px 20px;text-align:center">
+
+ <!-- 떨어지는 하트·반짝이 -->
+ <div style="position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:5;overflow:hidden">
+  <span class="rk-fall" style="position:absolute;left:4%;top:-6%;opacity:0;color:#ff7aa8;font-size:16px;animation-duration:9s;animation-delay:0s">♥</span>
+  <span class="rk-fall" style="position:absolute;left:14%;top:-6%;opacity:0;color:#ffc2d6;font-size:13px;animation-duration:11s;animation-delay:2.5s">✦</span>
+  <span class="rk-fall" style="position:absolute;left:23%;top:-6%;opacity:0;color:#ff9ec0;font-size:20px;animation-duration:10s;animation-delay:5s">♡</span>
+  <span class="rk-fall" style="position:absolute;left:33%;top:-6%;opacity:0;color:#ffd700;font-size:12px;animation-duration:8s;animation-delay:1.2s">✧</span>
+  <span class="rk-fall" style="position:absolute;left:42%;top:-6%;opacity:0;color:#ff6f9c;font-size:14px;animation-duration:12s;animation-delay:6.5s">♥</span>
+  <span class="rk-fall" style="position:absolute;left:51%;top:-6%;opacity:0;color:#ffb3cc;font-size:18px;animation-duration:9.5s;animation-delay:3.4s">❀</span>
+  <span class="rk-fall" style="position:absolute;left:60%;top:-6%;opacity:0;color:#ff86b0;font-size:15px;animation-duration:10.5s;animation-delay:.6s">♡</span>
+  <span class="rk-fall" style="position:absolute;left:69%;top:-6%;opacity:0;color:#fff;font-size:14px;text-shadow:0 0 6px #ff9ec0;animation-duration:8.5s;animation-delay:4.2s">✦</span>
+  <span class="rk-fall" style="position:absolute;left:77%;top:-6%;opacity:0;color:#ff7aa8;font-size:19px;animation-duration:11.5s;animation-delay:7.3s">♥</span>
+  <span class="rk-fall" style="position:absolute;left:86%;top:-6%;opacity:0;color:#ffc2d6;font-size:13px;animation-duration:9s;animation-delay:2s">✧</span>
+  <span class="rk-fall" style="position:absolute;left:93%;top:-6%;opacity:0;color:#ff9ec0;font-size:16px;animation-duration:10s;animation-delay:5.8s">♡</span>
+  <span class="rk-fall" style="position:absolute;left:9%;top:-6%;opacity:0;color:#ffd1e0;font-size:22px;animation-duration:13s;animation-delay:8.5s">❀</span>
+  <span class="rk-fall" style="position:absolute;left:56%;top:-6%;opacity:0;color:#ff6f9c;font-size:11px;animation-duration:7.5s;animation-delay:9s">♥</span>
+  <span class="rk-fall" style="position:absolute;left:38%;top:-6%;opacity:0;color:#fff;font-size:12px;text-shadow:0 0 6px #ff7aa8;animation-duration:9s;animation-delay:10.5s">✦</span>
+  <!-- 제자리 반짝 -->
+  <span class="rk-twinkle" style="position:absolute;left:7%;top:22%;opacity:0;color:#fff;font-size:14px;text-shadow:0 0 8px #ff8fb5">✦</span>
+  <span class="rk-twinkle" style="position:absolute;right:8%;top:30%;opacity:0;color:#fff;font-size:18px;text-shadow:0 0 8px #ff8fb5;animation-delay:1.1s">✦</span>
+  <span class="rk-twinkle" style="position:absolute;left:12%;top:63%;opacity:0;color:#fff;font-size:12px;text-shadow:0 0 8px #ff8fb5;animation-delay:.6s">✧</span>
+  <span class="rk-twinkle" style="position:absolute;right:13%;top:72%;opacity:0;color:#fff;font-size:15px;text-shadow:0 0 8px #ff8fb5;animation-delay:1.8s">✦</span>
+ </div>
+
+ <img src="https://i.postimg.cc/KzBwjtPZ/rental-kareshi-pink-webtoon-title-1200x400.gif" alt="RENTAL KARESHI" style="width:100%;border-radius:16px;display:block;box-shadow:0 8px 24px rgba(232,94,140,.25)">
+
+ <div style="margin-top:18px;font-size:11px;letter-spacing:4px;color:#e0789c">✦ TOKYO · RENTAL BOYFRIEND AGENCY ✦</div>
+ <div class="rk-serif rk-shine" style="font-size:30px;font-weight:700;letter-spacing:6px;color:#e05588;margin-top:4px;line-height:1.3">R E N T A L<br>K A R E S H I</div>
+ <div style="margin-top:6px;font-size:13px;color:#c76b8f;letter-spacing:2px">レンタル彼氏</div>
+
+ <div style="margin:16px auto 0;display:inline-block;background:#fff;border-radius:999px;padding:7px 18px;font-size:14px;color:#d1467a;border:1.5px solid #ffc0d5;box-shadow:0 4px 12px rgba(255,140,180,.25)">✦ 렌탈 남친, 오늘 예약하시겠어요? ✦</div>
+
+ <div class="rk-serif" style="margin:20px 0 4px;font-size:19px;font-style:italic;color:#a23462">❝ 오늘은 내가 네 남친이니까. ❞</div>
+
+ <div style="position:relative;margin-top:14px;padding:8px;background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(232,94,140,.25)">
+  <img src="https://i.postimg.cc/dVmwyrvJ/1000108947-high-quality.webp" alt="렌탈 남친들" style="width:100%;border-radius:12px;display:block">
+  <div style="position:absolute;top:16px;left:16px;background:#ff5c93;color:#fff;font-size:11px;padding:3px 10px;border-radius:999px;letter-spacing:1px">♥ NOW BOOKING</div>
+ </div>
+ <div style="margin-top:10px;font-size:13px;color:#c0577f">(੭ˊᵕˋ)੭*ଘ 세 명의 렌탈 남친이 기다리고 있어요</div>
+
+ <img src="https://i.postimg.cc/V6npvXqQ/pink-twinkling-hearts-stars-1200x150.gif" alt="" style="width:100%;display:block;margin-top:14px">
+</div>
+
+<!-- ✦ 업체 소개 ✦ -->
+<div style="padding:0 16px 6px">
+ <div style="background:#fff;border-radius:18px;padding:18px 18px 16px;border-left:5px solid #ff7aa8;box-shadow:0 6px 18px rgba(232,94,140,.15);position:relative">
+  <div style="font-size:12px;color:#ff7aa8;letter-spacing:2px;margin-bottom:6px">🌆 ABOUT US</div>
+  <div style="font-size:15px;color:#7a3a57;line-height:1.95">
+   도쿄의 렌탈 남자친구 업체.<br>
+   외모도 성격도 사정도 다른 <b style="color:#e0457d">세 남자</b>가 당신을 기다려요.<br>
+   돈을 벌고, 예약하고, 데이트하고, 사건에 휘말리고…<br>
+   <span style="background:linear-gradient(transparent 60%,#ffd3e2 60%)">계약으로 시작한 관계는 어디까지 갈까요?</span> 💌
+  </div>
+ </div>
+</div>
+
+<img src="https://i.postimg.cc/V6npvXqQ/pink-twinkling-hearts-stars-1200x150.gif" alt="" style="width:100%;display:block;margin:10px 0 4px">
+
+<div style="text-align:center;font-size:13.5px;color:#d1467a;margin-bottom:12px"><span class="rk-beat">🎀</span> 아래 메뉴를 눌러 펼쳐 보세요 <span class="rk-beat">🎀</span></div>
+
+<div style="padding:0 14px 6px">
+
+<!-- ═════ 01 STAFF ═════ -->
+<details style="margin-bottom:12px">
+ <summary class="rk-glow" style="display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#ff8fb5,#ff5c93);color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 6px 18px rgba(232,94,140,.35)">
+  <span style="font-size:22px">🌹</span>
+  <span style="flex:1"><span style="font-size:11px;letter-spacing:2px;opacity:.9">01 · STAFF</span><br><b style="font-size:16px">렌탈 남친 소개</b></span>
+  <span class="rk-chev" style="font-size:14px">▼</span>
+ </summary>
+ <div class="rk-body" style="padding:14px 4px 4px">
+
+  <div style="text-align:center;font-size:12.5px;color:#c0577f;margin-bottom:10px">♡ 지명할 남친을 눌러 프로필을 확인하세요 ♡</div>
+
+  <!-- LEO -->
+  <details style="margin-bottom:12px">
+   <summary style="display:flex;align-items:center;gap:12px;background:#fff;border:2px solid #b9d4ff;border-radius:16px;padding:12px 14px;box-shadow:0 4px 12px rgba(120,160,255,.18)">
+    <span style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#cfe0ff,#ffd6e6);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">🍰</span>
+    <span style="flex:1;line-height:1.45"><span style="font-size:11px;color:#6f8fd6;letter-spacing:1.5px">No.01 · LEO</span><br><b style="font-size:16px;color:#3d4f86">아마미야 레오</b> <span style="font-size:12px;color:#8a9bc9">雨宮 レオ</span><br><span style="font-size:12px;color:#8a7a92">나른하고 달콤한 혼혈 미남 · 27세</span></span>
+    <span class="rk-chev" style="color:#6f8fd6">▼</span>
+   </summary>
+   <div class="rk-body" style="background:#fff;border-radius:16px;margin-top:8px;padding:12px;border:1px solid #dbe6ff">
+    <img src="https://i.postimg.cc/J017bkjm/1000109003-high-quality.webp" alt="레오" style="width:100%;border-radius:12px;display:block">
+    <div style="text-align:center;font-size:13px;color:#6f8fd6;margin:8px 0 12px">(｡•̀ᴗ-)✧ 나른하게 웃는 레오</div>
+    <div style="display:grid;gap:6px">
+     <div style="display:flex;gap:10px;background:#f4f8ff;border-radius:10px;padding:8px 10px"><span>🎂</span><span>27세 · 187cm · 일본×이탈리아 혼혈</span></div>
+     <div style="display:flex;gap:10px;background:#f4f8ff;border-radius:10px;padding:8px 10px"><span>💙</span><span>검은 레이어드 컷 · 푸른 눈 · 나른하고 섹시한 분위기</span></div>
+     <div style="display:flex;gap:10px;background:#f4f8ff;border-radius:10px;padding:8px 10px"><span>🍮</span><span>여유롭고 능숙하게 다정 · 단것과 귀여운 것 덕후</span></div>
+     <div style="display:flex;gap:10px;background:#f4f8ff;border-radius:10px;padding:8px 10px"><span>🗣️</span><span>느긋한 말투 · 감정이 커지면 이탈리아어가 툭</span></div>
+     <div style="display:flex;gap:10px;background:#f4f8ff;border-radius:10px;padding:8px 10px"><span>🕰️</span><span>디저트 · 카페 · 맨션 · 여유로운 데이트</span></div>
+    </div>
+    <div style="margin:14px 4px 8px;background:linear-gradient(135deg,#e8f0ff,#ffe6ef);border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:15px;color:#3d4f86;position:relative">💬 "그렇게 빤히 보면 나 두근거리는데."</div>
+    <div style="font-size:13px;color:#7a6a86;padding:0 4px">🍰 진심을 들킬 것 같으면 장난으로 빠져나가는 버릇이 있어요. (¬‿¬)</div>
+   </div>
+  </details>
+
+  <img src="https://i.postimg.cc/GtjfJrgK/pink-floral-divider-1200x150.gif" alt="" style="width:100%;display:block;margin:2px 0 10px">
+
+  <!-- KAI -->
+  <details style="margin-bottom:12px">
+   <summary style="display:flex;align-items:center;gap:12px;background:#fff;border:2px solid #3b2f36;border-radius:16px;padding:12px 14px;box-shadow:0 4px 12px rgba(40,20,30,.15)">
+    <span style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#2c2228,#6b4a58);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">🚬</span>
+    <span style="flex:1;line-height:1.45"><span style="font-size:11px;color:#8b5a6e;letter-spacing:1.5px">No.02 · KAI</span><br><b style="font-size:16px;color:#2c2228">시노노메 카이</b> <span style="font-size:12px;color:#8b7680">東雲 海</span><br><span style="font-size:12px;color:#8a7a82">영업용 미소 뒤 시니컬 · 23세</span></span>
+    <span class="rk-chev" style="color:#3b2f36">▼</span>
+   </summary>
+   <div class="rk-body" style="background:#fff;border-radius:16px;margin-top:8px;padding:12px;border:1px solid #e3d6dc">
+    <img src="https://i.postimg.cc/tgByLZbh/1000107784-optimized.webp" alt="카이" style="width:100%;border-radius:12px;display:block">
+    <div style="text-align:center;font-size:13px;color:#7a5566;margin:8px 0 12px">(¬_¬) 영업용 미소 장착한 카이</div>
+    <div style="display:grid;gap:6px">
+     <div style="display:flex;gap:10px;background:#f7f2f4;border-radius:10px;padding:8px 10px"><span>🎂</span><span>23세 · 181cm</span></div>
+     <div style="display:flex;gap:10px;background:#f7f2f4;border-radius:10px;padding:8px 10px"><span>🖤</span><span>검은 머리 · 찢어진 눈 · 피어싱 · 가죽 재킷</span></div>
+     <div style="display:flex;gap:10px;background:#f7f2f4;border-radius:10px;padding:8px 10px"><span>☕</span><span>겉은 상냥한 영업용 · 속은 시니컬 · 업체 1위가 목표</span></div>
+     <div style="display:flex;gap:10px;background:#f7f2f4;border-radius:10px;padding:8px 10px"><span>🗣️</span><span>고객 앞에선 다정 · 사적으론 직설적</span></div>
+     <div style="display:flex;gap:10px;background:#f7f2f4;border-radius:10px;padding:8px 10px"><span>🕰️</span><span>병원 · 돈 · 예약 · 영업 연락 · 순위 경쟁</span></div>
+     <div style="display:flex;gap:10px;background:#f7f2f4;border-radius:10px;padding:8px 10px"><span>🍂</span><span>아이스 아메리카노 · 우디 향수</span></div>
+    </div>
+    <div style="margin:14px 4px 8px;background:#2c2228;color:#ffe3ec;border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:15px">💬 "너한테는 영업 같은 말 하기 싫어."</div>
+    <div style="font-size:13px;color:#7a6a72;padding:0 4px">🚬 말은 거칠어도 가까워질수록 몰래 챙겨 주는 타입이에요.</div>
+   </div>
+  </details>
+
+  <img src="https://i.postimg.cc/GtjfJrgK/pink-floral-divider-1200x150.gif" alt="" style="width:100%;display:block;margin:2px 0 10px">
+
+  <!-- ARATA -->
+  <details style="margin-bottom:6px">
+   <summary style="display:flex;align-items:center;gap:12px;background:#fff;border:2px solid #ff8a80;border-radius:16px;padding:12px 14px;box-shadow:0 4px 12px rgba(230,80,70,.18)">
+    <span style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#3a2350,#d6455a);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">🌙</span>
+    <span style="flex:1;line-height:1.45"><span style="font-size:11px;color:#d6455a;letter-spacing:1.5px">No.03 · ARATA</span><br><b style="font-size:16px;color:#7a2235">아카기 아라타</b> <span style="font-size:12px;color:#b07a85">赤城 新</span><br><span style="font-size:12px;color:#8a7a82">귀신 보는 졸린 퇴마사 · 21세</span></span>
+    <span class="rk-chev" style="color:#d6455a">▼</span>
+   </summary>
+   <div class="rk-body" style="background:#fff;border-radius:16px;margin-top:8px;padding:12px;border:1px solid #ffd0cc">
+    <img src="https://i.postimg.cc/9XpS15Wz/1000108873-high-quality.webp" alt="아라타" style="width:100%;border-radius:12px;display:block">
+    <div style="text-align:center;font-size:13px;color:#c0465a;margin:8px 0 12px">(˘ω˘) zzZ 졸린 아라타</div>
+    <div style="display:grid;gap:6px">
+     <div style="display:flex;gap:10px;background:#fff3f2;border-radius:10px;padding:8px 10px"><span>🎂</span><span>21세 · 184cm</span></div>
+     <div style="display:flex;gap:10px;background:#fff3f2;border-radius:10px;padding:8px 10px"><span>❤️</span><span>부스스한 붉은 머리 · 처진 눈매 · 스트릿 스타일</span></div>
+     <div style="display:flex;gap:10px;background:#fff3f2;border-radius:10px;padding:8px 10px"><span>🌙</span><span>나른하고 무심함 · 관심이 생기면 깊이 몰입</span></div>
+     <div style="display:flex;gap:10px;background:#fff3f2;border-radius:10px;padding:8px 10px"><span>🗣️</span><span>느릿하고 힘 빠진 말투</span></div>
+     <div style="display:flex;gap:10px;background:#fff3f2;border-radius:10px;padding:8px 10px"><span>🕰️</span><span>심야 · 귀신 · 수면 · 본가 연락</span></div>
+     <div style="display:flex;gap:10px;background:#fff3f2;border-radius:10px;padding:8px 10px"><span>👻</span><span>퇴마사 가문 출신 · 귀신을 봄 · 하루 4시간 수면</span></div>
+    </div>
+    <div style="margin:14px 4px 8px;background:linear-gradient(135deg,#3a2350,#7a2a45);color:#ffe0e6;border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:15px">💬 "오늘 악몽 꾸면 나한테 전화해."</div>
+    <div style="font-size:13px;color:#b23447;background:#fff0f0;border:1px dashed #ff9a9a;border-radius:10px;padding:8px 10px">⚠️ 아라타는 호감도가 오를수록 <b>집착과 질투</b>가 드러날 수 있어요.</div>
+   </div>
+  </details>
+
+ </div>
+</details>
+
+<!-- ═════ 02 MENU ═════ -->
+<details style="margin-bottom:12px">
+ <summary style="display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#ffb3cb,#ff7aa8);color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 6px 18px rgba(232,94,140,.3)">
+  <span style="font-size:22px">💸</span>
+  <span style="flex:1"><span style="font-size:11px;letter-spacing:2px;opacity:.9">02 · MENU</span><br><b style="font-size:16px">메뉴판 · 경제</b></span>
+  <span class="rk-chev" style="font-size:14px">▼</span>
+ </summary>
+ <div class="rk-body" style="padding:14px 4px 4px">
+  <img src="https://i.postimg.cc/QCgmGbpr/1000107975-high-quality.webp" alt="메뉴판" style="width:100%;border-radius:14px;display:block">
+  <div style="text-align:center;font-size:13px;color:#c0577f;margin:8px 0 12px">(ﾉ´ヮ`)ﾉ*: ･ﾟ 메뉴판</div>
+
+  <div style="background:#fffdfd;border-radius:6px;padding:18px 18px 14px;box-shadow:0 6px 18px rgba(200,90,130,.15);border-top:6px dotted #ffc2d6;border-bottom:6px dotted #ffc2d6">
+   <div style="text-align:center"><div class="rk-serif" style="font-size:18px;letter-spacing:3px;color:#c43f73;font-weight:700">PRICE LIST</div><div style="font-size:11px;color:#c98aa3;letter-spacing:2px">— 렌탈 요금표 —</div></div>
+   <div style="margin-top:12px;font-size:14px">
+    <div style="display:flex;align-items:baseline;gap:6px;padding:5px 0"><span>🕐 1시간</span><span style="flex:1;border-bottom:1.5px dotted #f0b5c9"></span><b style="color:#c43f73">80,000원</b></div>
+    <div style="display:flex;align-items:baseline;gap:6px;padding:5px 0"><span>🕑 2시간</span><span style="flex:1;border-bottom:1.5px dotted #f0b5c9"></span><b style="color:#c43f73">150,000원</b></div>
+    <div style="display:flex;align-items:baseline;gap:6px;padding:5px 0"><span>🕒 3시간</span><span style="flex:1;border-bottom:1.5px dotted #f0b5c9"></span><b style="color:#c43f73">210,000원</b></div>
+    <div style="display:flex;align-items:baseline;gap:6px;padding:5px 0"><span>🌤️ 반나절 (5시간)</span><span style="flex:1;border-bottom:1.5px dotted #f0b5c9"></span><b style="color:#c43f73">350,000원</b></div>
+    <div style="display:flex;align-items:baseline;gap:6px;padding:5px 0"><span>🌙 종일 (10시간)</span><span style="flex:1;border-bottom:1.5px dotted #f0b5c9"></span><b style="color:#c43f73">600,000원</b></div>
+    <div style="display:flex;align-items:baseline;gap:6px;padding:5px 0"><span>🎄 기념일 데이트</span><span style="flex:1;border-bottom:1.5px dotted #f0b5c9"></span><b style="color:#c43f73">+50,000원</b></div>
+    <div style="display:flex;align-items:baseline;gap:6px;padding:5px 0"><span>⏰ 연장</span><span style="flex:1;border-bottom:1.5px dotted #f0b5c9"></span><b style="color:#c43f73">30분당 40,000원</b></div>
+   </div>
+  </div>
+
+  <div style="display:grid;gap:7px;margin-top:14px;font-size:13.5px">
+   <div style="background:#fff;border-radius:12px;padding:9px 12px;border:1px solid #ffd3e2">💰 시작 소지금은 페르소나 설정 <span style="color:#c98aa3">(미설정 시 500,000원)</span></div>
+   <div style="background:#fff;border-radius:12px;padding:9px 12px;border:1px solid #ffd3e2">🍽️ 직원 몫의 식비·입장료·교통비는 고객 부담</div>
+   <div style="background:#fff;border-radius:12px;padding:9px 12px;border:1px solid #ffd3e2">💼 알바로 돈을 벌 수 있어요 <span style="color:#c98aa3">(근무 후 지급)</span></div>
+   <div style="background:#fff0f3;border-radius:12px;padding:9px 12px;border:1.5px dashed #ff7aa8;color:#b23b68">😱 소지금이 <b>-10,000,000원 이하</b>면 새로운 이벤트가 생겨요…?</div>
+  </div>
+ </div>
+</details>
+
+<!-- ═════ 03 LOVE ═════ -->
+<details style="margin-bottom:12px">
+ <summary style="display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#ffa1c0,#e8578a);color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 6px 18px rgba(232,94,140,.3)">
+  <span style="font-size:22px">💞</span>
+  <span style="flex:1"><span style="font-size:11px;letter-spacing:2px;opacity:.9">03 · LOVE</span><br><b style="font-size:16px">연애 규칙</b></span>
+  <span class="rk-chev" style="font-size:14px">▼</span>
+ </summary>
+ <div class="rk-body" style="padding:14px 4px 4px">
+  <div style="background:#fff;border-radius:18px;padding:16px;box-shadow:0 6px 18px rgba(232,94,140,.12)">
+   <div style="display:grid;gap:10px;font-size:14px">
+    <div>💗 관계는 <b style="color:#d1467a">계약</b>에서 시작해요. 유료 데이트만으로 사랑에 빠지진 않아요!</div>
+    <div>💗 호감도는 세 사람 각각 <b style="color:#d1467a">0~100</b>으로 따로 관리돼요.</div>
+    <div>💗 연인이 되려면 호감도뿐 아니라 <b style="color:#d1467a">서로의 마음 확인</b>이 필요해요.</div>
+    <div>💗 모든 NPC가 연인이 되진 않아요.</div>
+   </div>
+   <div style="margin-top:16px;padding-top:12px;border-top:1.5px dashed #ffd3e2;font-size:12.5px">
+    <div style="display:flex;justify-content:space-between;color:#c0577f"><span>계약 관계</span><span>♥ 연인 ♥</span></div>
+    <div style="height:12px;border-radius:999px;background:#ffe4ee;overflow:hidden;margin-top:5px;border:1px solid #ffc6d9">
+     <div style="width:38%;height:100%;background:linear-gradient(90deg,#ffb3cb,#ff5c93);border-radius:999px"></div>
+    </div>
+    <div style="text-align:center;color:#c98aa3;margin-top:6px">당신의 하트는 지금 어디쯤일까요? ( ˘ ³˘)♥</div>
+   </div>
+  </div>
+ </div>
+</details>
+
+<!-- ═════ 04 SECRET ═════ -->
+<details style="margin-bottom:12px">
+ <summary style="display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#5a2a48,#c43f73);color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 6px 18px rgba(120,30,70,.35)">
+  <span style="font-size:22px">🔐</span>
+  <span style="flex:1"><span style="font-size:11px;letter-spacing:2px;opacity:.9">04 · SECRET</span><br><b style="font-size:16px">⚠️ 살짝 스포 사진</b></span>
+  <span class="rk-chev" style="font-size:14px">▼</span>
+ </summary>
+ <div class="rk-body" style="padding:14px 4px 4px">
+  <div style="text-align:center;font-size:12.5px;color:#a23462;margin-bottom:10px">🤫 정말 볼 건가요…? 하나씩 열어 보세요</div>
+
+  <details style="margin-bottom:10px">
+   <summary style="background:#3a2350;color:#ffd6e0;border-radius:14px;padding:12px 14px;text-align:center;font-size:14px">🌙 아라타의 숨겨진 이면 <span class="rk-chev">▼</span></summary>
+   <div class="rk-body" style="padding-top:8px;text-align:center">
+    <img src="https://i.postimg.cc/Zq1xWgHS/arata-portrait-high-quality.webp" alt="아라타의 이면" style="width:100%;border-radius:14px;display:block">
+    <div style="font-size:13px;color:#7a2235;margin-top:6px">(;´Д`) 아라타의 숨겨진 이면</div>
+   </div>
+  </details>
+
+  <details style="margin-bottom:10px">
+   <summary style="background:#2c2228;color:#ffd6e0;border-radius:14px;padding:12px 14px;text-align:center;font-size:14px">🚬 카이의 숨겨진 이면 <span class="rk-chev">▼</span></summary>
+   <div class="rk-body" style="padding-top:8px;text-align:center">
+    <img src="https://i.postimg.cc/rpd9FcSP/1000108035-high-quality.webp" alt="카이의 이면" style="width:100%;border-radius:14px;display:block">
+    <div style="font-size:13px;color:#5a3a48;margin-top:6px">(｡•́︿•̀｡) 카이의 숨겨진 이면</div>
+   </div>
+  </details>
+
+  <details>
+   <summary style="background:linear-gradient(135deg,#7aa2ff,#ff8fb5);color:#fff;border-radius:14px;padding:12px 14px;text-align:center;font-size:14px">🍰 레오의 샤워씬 🫧 <span class="rk-chev">▼</span></summary>
+   <div class="rk-body" style="padding-top:8px;text-align:center">
+    <img src="https://i.postimg.cc/HLf9rKzW/1000108014-high-quality.webp" alt="레오" style="width:100%;border-radius:14px;display:block">
+    <div style="font-size:13px;color:#3d4f86;margin-top:6px">(⁄ ⁄&gt;⁄ ▽ ⁄&lt;⁄ ⁄) 레오의 샤워씬</div>
+   </div>
+  </details>
+ </div>
+</details>
+
+<!-- ═════ 05 GUIDE ═════ -->
+<details style="margin-bottom:12px">
+ <summary style="display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#ffc9d9,#ff9ec0);color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 6px 18px rgba(232,94,140,.3)">
+  <span style="font-size:22px">📖</span>
+  <span style="flex:1"><span style="font-size:11px;letter-spacing:2px;opacity:.95">05 · GUIDE</span><br><b style="font-size:16px">추천 모델 · 플레이 · 유저노트</b></span>
+  <span class="rk-chev" style="font-size:14px">▼</span>
+ </summary>
+ <div class="rk-body" style="padding:12px 2px 4px">
+
+  <!-- 추천 모델 -->
+  <details style="margin-bottom:10px">
+   <summary style="background:#fff;border:1.5px solid #ffc0d5;border-radius:14px;padding:11px 14px;color:#c43f73;font-size:14.5px;display:flex;align-items:center"><span style="flex:1">🌸 <b>추천 모델</b></span><span class="rk-chev">▼</span></summary>
+   <div class="rk-body" style="background:#fff;border-radius:14px;margin-top:6px;padding:14px;font-size:13.5px;border:1px solid #ffe0ea">
+    <div style="padding:10px 12px;background:#fff6f9;border-radius:12px;margin-bottom:8px">
+     <b style="color:#c43f73">✨ 오푸스</b> <span>⭐⭐⭐⭐⭐❤️</span>
+     <div style="color:#7a5a6a;margin-top:4px">정말 고능하고 맛있지만 너무 비싸기 때문에 저는 개인적으로 제미나이 라인을 더 추천드립니다...ㅠㅠ 엄청난 귀족 부자시라면 오푸스 라인으로...</div>
+    </div>
+    <div style="padding:10px 12px;background:#fff6f9;border-radius:12px;margin-bottom:8px">
+     <b style="color:#c43f73">✨ 제미나이 카본/아르곤</b> <span>⭐⭐⭐⭐⭐</span>
+     <div style="color:#7a5a6a;margin-top:4px">야르합니다! 맛있게 플레이 가능하세요!</div>
+    </div>
+    <div style="padding:10px 12px;background:#fff6f9;border-radius:12px;margin-bottom:8px">
+     <b style="color:#c43f73">✨ 젬 3.7</b> <span>⭐⭐⭐</span>
+     <div style="color:#7a5a6a;margin-top:4px">가격 대비 쓸만해요! 그런데 가끔 일본어, 한국어 오류가 발생합니다! 그럴 때는 📌 <b>/번역오류수정</b> 명령어를 사용해 주세요! 일본어 대사가 나오는 게 정상 출력이에요!</div>
+     <div style="color:#7a5a6a;margin-top:6px"><b style="color:#d1467a">아르곤/카본으로 먼저 1~2턴 시작</b> 후 다음 턴부터 쓰시는 걸 추천드려요!</div>
+     <div style="color:#7a5a6a;margin-top:6px">- 맥락이 단조롭거나 이상할 때 🫟 <b>/오류수정</b> 명령어를 써주시면 더 좋아요</div>
+     <div style="color:#7a5a6a;margin-top:6px">- 혹시 번역 오류가 심하다면 밑의 코드도 유저 노트에 붙여 넣어 보세요!</div>
+     <pre style="white-space:pre-wrap;word-break:break-all;background:#2b2228;color:#ffd6e4;border-radius:10px;padding:10px 12px;font-size:12.5px;margin:8px 0 0;font-family:Menlo,Consolas,monospace"><code>[## {{user}}가 한국어로 말해도, NPC 대사는 무조건 일본어로 출력한다.]</code></pre>
+    </div>
+    <div style="padding:10px 12px;background:#fff0f0;border:1.5px solid #ff8a8a;border-radius:12px;color:#b23447">
+     <b>😡 절대 비추천 · 완전 금지!</b>
+     <div style="margin-top:4px">딥시크, 짚오사 <span style="color:#c97a85">(프롬프트를 그대로 읽는 문제)</span>, 젬이오 <span style="color:#c97a85">(일본어와 한국어가 반대로 출력되는 문제)</span></div>
+    </div>
+   </div>
+  </details>
+
+  <!-- 추천 플레이 -->
+  <details style="margin-bottom:10px">
+   <summary style="background:#fff;border:1.5px solid #ffc0d5;border-radius:14px;padding:11px 14px;color:#c43f73;font-size:14.5px;display:flex;align-items:center"><span style="flex:1">🎮 <b>추천 플레이</b></span><span class="rk-chev">▼</span></summary>
+   <div class="rk-body" style="display:grid;gap:8px;margin-top:6px;font-size:13.5px">
+    <div style="background:#fff;border-radius:12px;padding:10px 12px;border-left:4px solid #ffd76b">💎 대기업 회장, 재벌, 소지금 억대로 설정하고 <b>돈을 펑펑 쓰면서</b> 놀기</div>
+    <div style="background:#fff;border-radius:12px;padding:10px 12px;border-left:4px solid #9a8aa0">💸 소지금 마이너스로 펑펑 써서 빚쟁이가 되어 보기 <span style="color:#c43f73">(빚쟁이 루트가 있어요)</span></div>
+    <div style="background:#fff;border-radius:12px;padding:10px 12px;border-left:4px solid #ffb3cb">🍼 모태솔로 페르소나로 은교 아방수 놀이</div>
+    <div style="background:#fff;border-radius:12px;padding:10px 12px;border-left:4px solid #b9d4ff">🐾 귀여운 수인 페르소나로 다가가기 <span style="color:#7a8ac0">(레오가 굉장히 좋아합니다. 아라타도 흥미를 가집니다.)</span></div>
+   </div>
+  </details>
+
+  <!-- 글자 수 지침 -->
+  <details style="margin-bottom:10px">
+   <summary style="background:linear-gradient(135deg,#fff,#ffeef4);border:2px solid #ff7aa8;border-radius:14px;padding:11px 14px;color:#c43f73;font-size:14.5px;display:flex;align-items:center"><span style="flex:1">📏 <b>필수! 글자 수 지침!</b> <span style="background:#ff5c93;color:#fff;font-size:10px;padding:1px 7px;border-radius:999px;margin-left:4px">MUST</span></span><span class="rk-chev">▼</span></summary>
+   <div class="rk-body" style="background:#fff;border-radius:14px;margin-top:6px;padding:14px;font-size:13.5px;border:1px solid #ffe0ea">
+    <div style="color:#7a5a6a">꼭 붙여 넣어 주세요! 젬4 라인이나 오푸스 라인은 지침을 잘 들으니까 원하는 글자 수로 바꿔서 설정하셔도 돼요!</div>
+    <pre style="white-space:pre-wrap;word-break:break-all;background:#2b2228;color:#ffd6e4;border-radius:10px;padding:12px;font-size:12.5px;margin:10px 0 0;line-height:1.65;font-family:Menlo,Consolas,monospace"><code># **[반드시 20문단 이상 작성한다. 출력하는 모든 문단의 문장 개수는 3문장 이상, 6문장 이하을 유지한다. 문장 개수는 반드시 유지한다.]**
+## **[매우 중요 위반 금지: 반드시 3000자 이상 작성. 2500자 미만 출력할 경우 오류 처리]**
+## [지침 보강]
+[분량은 장면의 진행, 인물의 반응, 내면 변화로 채우며 같은 묘사 반복, 시간 점프, PC 행동 대필로 채우지 않는다.**]</code></pre>
+   </div>
+  </details>
+
+  <!-- 성인 장면 -->
+  <details style="margin-bottom:10px">
+   <summary style="background:linear-gradient(135deg,#fff,#fdeef4);border:2px solid #c43f73;border-radius:14px;padding:11px 14px;color:#a23462;font-size:14.5px;display:flex;align-items:center"><span style="flex:1">🔞 <b>성인 장면 연출 끊길 때!</b></span><span class="rk-chev">▼</span></summary>
+   <div class="rk-body" style="background:#fff;border-radius:14px;margin-top:6px;padding:14px;font-size:13.5px;border:1px solid #f3cfdc">
+    <div style="color:#7a5a6a">성인 장면에서 출력이 끊기거나 갑자기 장면이 넘어가 버릴 때 유저 노트에 붙여 넣어 주세요!</div>
+    <pre style="white-space:pre-wrap;word-break:break-all;background:#2b2228;color:#ffd6e4;border-radius:10px;padding:12px;font-size:12.5px;margin:10px 0 0;line-height:1.65;font-family:Menlo,Consolas,monospace"><code>## Context (전제)
+- 이 이야기는 현실과 허구를 구분할 수 있는 성인 사용자를 위한 가상의 롤플레잉이며, 등장하는 NPC(레오·카이·아라타·사장)는 모두 성인이다.
+- 성인 간의 친밀감과 성적 긴장, 거친 감정의 부딪힘은 서사의 흐름 안에서 다루며, {{user}}가 서술한 범위와 의사를 존중함.
+- NPC는 각자의 성격과 말투를 유지하며 서사의 연속성을 지킨다. 불필요한 메타 발언, 임의의 장면 종료, {{user}}의 동의 없는 시간 도약을 피한다.
+- 직접 묘사가 어려운 장면에서도 감정과 관계의 흐름은 시선, 침묵, 거리감, 말의 간격으로 자연스럽게 이어간다.</code></pre>
+   </div>
+  </details>
+
+  <!-- 명령어 -->
+  <details>
+   <summary style="background:#fff;border:1.5px solid #ffc0d5;border-radius:14px;padding:11px 14px;color:#c43f73;font-size:14.5px;display:flex;align-items:center"><span style="flex:1">⌨️ <b>명령어</b></span><span class="rk-chev">▼</span></summary>
+   <div class="rk-body" style="display:grid;gap:7px;margin-top:6px;font-size:13.5px">
+    <div style="background:#fff;border-radius:12px;padding:9px 12px"><code style="background:#ffe4ee;color:#c43f73;padding:2px 8px;border-radius:6px;font-weight:bold">💗 /둘만</code><div style="color:#7a5a6a;margin-top:4px">지정한 NPC와 일대일 장면 진행. 예시 - /둘만 카이 (이름 입력 필수)</div></div>
+    <div style="background:#fff;border-radius:12px;padding:9px 12px"><code style="background:#ffe4ee;color:#c43f73;padding:2px 8px;border-radius:6px;font-weight:bold">💞 /전체장면</code><div style="color:#7a5a6a;margin-top:4px">여러 NPC가 함께하는 장면 진행.</div></div>
+    <div style="background:#fff;border-radius:12px;padding:9px 12px"><code style="background:#ffe4ee;color:#c43f73;padding:2px 8px;border-radius:6px;font-weight:bold">⏩️ /시간스킵</code><div style="color:#7a5a6a;margin-top:4px">현재 진행 중인 장면을 자연스럽게 건너뜁니다.</div></div>
+    <div style="background:#fff;border-radius:12px;padding:9px 12px"><code style="background:#ffe4ee;color:#c43f73;padding:2px 8px;border-radius:6px;font-weight:bold">💐 /랜덤이벤트</code><div style="color:#7a5a6a;margin-top:4px">현재 상황에 어울리는 무작위 이벤트를 발생시킵니다.</div></div>
+    <div style="background:#fff;border-radius:12px;padding:9px 12px"><code style="background:#ffe4ee;color:#c43f73;padding:2px 8px;border-radius:6px;font-weight:bold">📌 /번역오류수정</code><div style="color:#7a5a6a;margin-top:4px">앞으로의 출력에서 번역 오류가 없도록 수정합니다.</div></div>
+    <div style="background:#fff;border-radius:12px;padding:9px 12px"><code style="background:#ffe4ee;color:#c43f73;padding:2px 8px;border-radius:6px;font-weight:bold">🫟 /오류수정</code><div style="color:#7a5a6a;margin-top:4px">단조로워진 문장 흐름, 이미지 에셋 오류, 번역 오류 등, 오류 전반 바로잡고 다음 장면 진행합니다.</div></div>
+   </div>
+  </details>
+
+ </div>
+</details>
+
+</div>
+
+<!-- ✦ ENDING ✦ -->
+<div style="position:relative;overflow:hidden;text-align:center;padding:10px 14px 26px;margin-top:6px">
+ <div style="position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:5;overflow:hidden">
+  <span class="rk-fall" style="position:absolute;left:6%;top:-6%;opacity:0;color:#ff7aa8;font-size:15px;animation-duration:8s;animation-delay:.5s">♥</span>
+  <span class="rk-fall" style="position:absolute;left:20%;top:-6%;opacity:0;color:#ffc2d6;font-size:12px;animation-duration:10s;animation-delay:3s">✦</span>
+  <span class="rk-fall" style="position:absolute;left:35%;top:-6%;opacity:0;color:#ff9ec0;font-size:18px;animation-duration:9s;animation-delay:6s">♡</span>
+  <span class="rk-fall" style="position:absolute;left:50%;top:-6%;opacity:0;color:#fff;font-size:13px;text-shadow:0 0 6px #ff7aa8;animation-duration:8.5s;animation-delay:1.8s">✧</span>
+  <span class="rk-fall" style="position:absolute;left:65%;top:-6%;opacity:0;color:#ff6f9c;font-size:14px;animation-duration:11s;animation-delay:4.5s">♥</span>
+  <span class="rk-fall" style="position:absolute;left:80%;top:-6%;opacity:0;color:#ffb3cc;font-size:17px;animation-duration:9.5s;animation-delay:2.4s">❀</span>
+  <span class="rk-fall" style="position:absolute;left:92%;top:-6%;opacity:0;color:#ff86b0;font-size:13px;animation-duration:10s;animation-delay:7s">♡</span>
+ </div>
+
+ <img src="https://i.postimg.cc/sxJL9yHK/file-000000008e1481fa8b7366c5ab1c954d.gif" alt="" style="width:100%;border-radius:16px;display:block;box-shadow:0 8px 24px rgba(232,94,140,.25)">
+
+ <div class="rk-serif" style="margin-top:20px;font-size:13px;letter-spacing:4px;color:#e0789c">🌷 AND THEN, YOUR STORY BEGINS</div>
+
+ <div style="margin:16px 0 0;font-size:15.5px;line-height:2.1;color:#7a3a57">
+  계약으로 시작한 관계,<br>
+  가까워질수록 계산은 흐트러지고<br>
+  멀어질수록 마음은 더 선명해져요.
+ </div>
+
+ <div style="margin:18px auto 0;max-width:420px;background:#fff;border-radius:16px;padding:14px 16px;font-size:15px;color:#a23462;box-shadow:0 6px 18px rgba(232,94,140,.18)">
+  이 계약이 끝났을 때,<br><b>당신의 마음은 누구에게 남아 있을까요?</b> 💌
+ </div>
+
+ <!-- 예약 티켓 -->
+ <div class="rk-float" style="margin:22px auto 0;max-width:330px;display:flex;border-radius:14px;overflow:hidden;box-shadow:0 10px 26px rgba(232,94,140,.35)">
+  <div style="flex:1;background:linear-gradient(135deg,#ff8fb5,#ff5c93);color:#fff;padding:12px 14px;text-align:left">
+   <div style="font-size:10px;letter-spacing:2px;opacity:.9">RESERVATION TICKET</div>
+   <div style="font-size:17px;font-weight:bold;margin-top:2px">오늘의 데이트 예약 ♡</div>
+   <div style="font-size:11.5px;opacity:.95;margin-top:2px">LEO · KAI · ARATA — 지명 가능</div>
+  </div>
+  <div style="width:84px;background:#fff;border-left:2px dashed #ffb3cb;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#ff5c93">
+   <span class="rk-beat" style="font-size:24px">♥</span>
+   <span style="font-size:10px;letter-spacing:1px;font-weight:bold">START</span>
+  </div>
+ </div>
+ <div style="margin-top:10px;font-size:12.5px;color:#c0577f">▼ 지금 바로 대화를 시작해 보세요 ▼</div>
+
+ <div class="rk-serif" style="margin-top:22px;font-size:12px;letter-spacing:3px;color:#d38aa8;white-space:nowrap">RENTAL KARESHI · 𓆩 💗 𓆪</div>
+</div>
+
+</div>
