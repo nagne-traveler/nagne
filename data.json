@@ -156,28 +156,6 @@
       "ts": 1796872290234
     },
     {
-      "id": "mxgzfnn9g08m",
-      "name": "레비",
-      "desc": "아, 앗! 저는 맛이 없어요오...",
-      "img": "images/mxgzfnn9g08m-mxgzfnn9.webp",
-      "platforms": [
-        "lumo",
-        "univers",
-        "caveduck",
-        "crack"
-      ],
-      "tags": [
-        "수인",
-        "부부",
-        "순애",
-        "다정",
-        "소심",
-        "로맨스",
-        "판타지"
-      ],
-      "ts": 1796872403061
-    },
-    {
       "id": "mxh0d18blsz8",
       "name": "마법 소녀 오타쿠",
       "desc": "🫟 {{user}}, 나의 별! 🩷",
@@ -335,6 +313,31 @@
       "links": {},
       "hd": "mxtn5x2h",
       "ts": 1796872736061
+    },
+    {
+      "id": "mxgzfnn9g08m",
+      "name": "레비",
+      "desc": "아, 앗! 저는 맛이 없어요오...",
+      "img": "images/mxgzfnn9g08m-mxgzfnn9.webp",
+      "platforms": [
+        "lumo",
+        "univers",
+        "caveduck",
+        "crack"
+      ],
+      "tags": [
+        "수인",
+        "부부",
+        "순애",
+        "다정",
+        "소심",
+        "로맨스",
+        "판타지"
+      ],
+      "anon": false,
+      "links": {},
+      "hd": "mxtn74qv",
+      "ts": 1796872403061
     }
   ],
   "status": {
