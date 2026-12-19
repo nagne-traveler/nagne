@@ -77,28 +77,6 @@
   ],
   "chars": [
     {
-      "id": "mxgyzg366s0t",
-      "name": "아르카이온",
-      "desc": "당신을 '아가'라고 부르는 레드 드래곤과 함께하는 새로운 아카데미 생활",
-      "img": "images/mxgyzg366s0t-mxgyzg37.webp",
-      "platforms": [
-        "lumo",
-        "caveduck",
-        "crack"
-      ],
-      "tags": [
-        "인외",
-        "드래곤",
-        "소꿉친구",
-        "순애",
-        "다정",
-        "로맨스",
-        "판타지",
-        "학원"
-      ],
-      "ts": 1796871646771
-    },
-    {
       "id": "mxh0d18blsz8",
       "name": "마법 소녀 오타쿠",
       "desc": "🫟 {{user}}, 나의 별! 🩷",
@@ -347,6 +325,31 @@
       "links": {},
       "hd": "mxtnh1en",
       "ts": 1796871966623
+    },
+    {
+      "id": "mxgyzg366s0t",
+      "name": "아르카이온",
+      "desc": "당신을 '아가'라고 부르는 레드 드래곤과 함께하는 새로운 아카데미 생활",
+      "img": "images/mxgyzg366s0t-mxgyzg37.webp",
+      "platforms": [
+        "lumo",
+        "caveduck",
+        "crack"
+      ],
+      "tags": [
+        "인외",
+        "드래곤",
+        "소꿉친구",
+        "순애",
+        "다정",
+        "로맨스",
+        "판타지",
+        "학원"
+      ],
+      "anon": false,
+      "links": {},
+      "hd": "mxtnhreg",
+      "ts": 1796871646771
     }
   ],
   "status": {
